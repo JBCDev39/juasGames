@@ -1,237 +1,3634 @@
 {
-"tricky": {"name":"Tricky","emoji":"🧠","desc":"Genuinely hard choices","adult":false,"items":[
-["Know the date of your death","Know the cause of your death"],
-["Be able to rewind 10 seconds once a day","Pause time for 10 seconds once a day"],
-["Have $1 million now","Have $50,000 a year for the rest of your life"],
-["Always know when someone is lying","Always get away with lying"],
-["Lose all your memories from before today","Never be able to make new long-term memories"],
-["Be the smartest person in a room of idiots","The least smart person in a room of geniuses"],
-["Restart your life at 10 with all your current knowledge","Get $10 million and keep your life as it is"],
-["Know every language","Be able to talk to animals"],
-["Have everyone forget you exist for a year","Have everyone remember your most embarrassing moment forever"],
-["Live 200 years in average health","Live 70 years in perfect health"],
-["Be famous but hated","Be unknown but loved by the few who know you"],
-["Read everyone's thoughts all the time, no off switch","Never know what anyone is thinking"],
-["Save one stranger's life with no one knowing","Get credit for saving 10 lives you didn't actually save"],
-["Find true love but be poor","Be rich but never find true love"],
-["Be able to fix any broken object","Be able to heal any minor injury"],
-["Have a pause button for your life","Have a rewind button for your life (but only once)"],
-["Always say exactly what you think","Never be able to speak your mind again"],
-["Know the full history of every object you touch","Know the future of every person you meet"],
-["Win the lottery and lose it all in a year","Never win anything but never lose anything"],
-["Be stuck in a time loop of your best day","Live forward normally with no do-overs"],
-["Have unlimited free flights","Have unlimited free food anywhere"],
-["Get a do-over on one decision from your past","Get a sneak peek at one decision in your future"],
-["Never feel physical pain again","Never feel sadness again"],
-["Be born 100 years in the past","Be born 100 years in the future"],
-["Have a job you love that pays poorly","A job you hate that pays incredibly well"],
-["Give up the internet for a year","Give up your phone and car for a year"],
-["Always be 10 minutes late","Always be 20 minutes early"],
-["Only be able to whisper","Only be able to shout"],
-["Have your search history made public","Have your text messages made public"],
-["Know all the secrets of the universe but tell no one","Know nothing more but be believed by everyone"],
-["Spend a year alone on a comfortable island","Spend a year never having a moment alone"],
-["Be able to change the past but not see the future","See the future but not change it"],
-["Be the funniest person in every room","Be the most attractive person in every room"],
-["Lose your sense of taste","Lose your sense of smell"],
-["Give up music forever","Give up movies and TV forever"],
-["Have a photographic memory","Be able to forget anything you want on command"],
-["Always have to tell the truth","Always have to lie, except to one person"],
-["Be a famous historical figure's best friend","Be your own great-grandchild's best friend"],
-["Get paid to sleep","Get paid to do whatever hobby you like most"],
-["Wake up with a new skill every day you can't keep","Master one skill of your choice permanently"]
-]},
-"funny": {"name":"Funny","emoji":"🤪","desc":"Absurd and ridiculous","adult":false,"items":[
-["Have spaghetti for hair","Sweat maple syrup"],
-["Fight one horse-sized duck","Fight 100 duck-sized horses"],
-["Only walk sideways like a crab","Only move by hopping on one foot"],
-["Have a pause-able life soundtrack that everyone hears","Have a narrator describing your actions out loud"],
-["Sneeze confetti","Burp bubbles"],
-["Have fingers as long as your legs","Have legs as short as your fingers"],
-["Speak only in rhymes","Speak only in questions"],
-["Have a permanent clown nose","Permanent clown shoes"],
-["Laugh every time you hear a dog bark","Cry every time you hear a doorbell"],
-["Be chased by a slow zombie forever","Be chased by a fast zombie for one hour"],
-["Have a pet dinosaur the size of a cat","Have a pet cat the size of a dinosaur"],
-["Always smell like garlic","Always smell like wet dog"],
-["Have every song you hear stuck in your head for a week","Never be able to remember any song"],
-["Talk like a pirate at work","Dress like a pirate at work"],
-["Have a tiny elephant","Have a giant hamster"],
-["Turn into a potato for one hour a day","Turn into a goose for one day a year"],
-["Have your pet talk, but only to insult you","Have your pet talk, but only about its bowel movements"],
-["Have to sing everything you say","Have to dance every time you move"],
-["Wear wet socks forever","Have a pebble in your shoe forever"],
-["Have a voice like a chipmunk","A voice like Darth Vader"],
-["Be followed by a mariachi band everywhere","Be followed by a seagull that steals your food"],
-["Eat a spoonful of mayonnaise every morning","Never eat anything with mayo again"],
-["Have hiccups for a month","Have the feeling you need to sneeze for a month"],
-["Have your laugh replaced with a donkey's bray","Have your sneeze replaced with an air horn"],
-["Be able to fly but only 1 foot off the ground","Be invisible but only when no one's looking"],
-["Have a never-ending supply of pizza but it's always cold","Hot pizza but only once a year"],
-["Have eyebrows that move on their own","Ears that wiggle every time you lie"],
-["Always have to enter rooms with a dramatic entrance","Always have to leave rooms with a cartwheel"],
-["Be a giant hamster in a normal world","Be a normal person in a world of giant hamsters"],
-["Have the ability to talk to pigeons but they're all rude","Understand cats but they ignore you"],
-["Be allergic to Wi-Fi","Be allergic to chairs"],
-["Have an embarrassing ringtone you can never change","An embarrassing wallpaper everyone can see"],
-["Only eat with chopsticks, including soup","Only eat with a ladle"],
-["Have a personal theme song play when you enter a room","Have a laugh track play after everything you say"],
-["Fart loudly every time you stand up","Burp loudly every time you sit down"],
-["Have to use a tuba instead of a phone","Have to use a carrier pigeon instead of texts"]
-]},
-"deep": {"name":"Deep","emoji":"🌌","desc":"Big questions, real thinking","adult":false,"items":[
-["Know the meaning of life","Know if there's life after death"],
-["Be remembered for 1,000 years for something small","Change the world massively and be forgotten"],
-["Have a life full of adventure","Have a life full of peace"],
-["Relive your happiest memory","Erase your worst memory"],
-["Never be able to lie","Never be able to trust anyone fully"],
-["Have one true best friend","Have 100 good friends"],
-["Live without fear","Live without regret"],
-["Know everything about the past","Know everything about the future"],
-["Be deeply wise","Be endlessly happy"],
-["End world hunger","End all wars"],
-["Have a guaranteed comfortable life","Gamble for an extraordinary one"],
-["Talk to your younger self for 10 minutes","Talk to your older self for 10 minutes"],
-["Be loved by many but never truly known","Be truly known by one person"],
-["Live in a world without art","Live in a world without science"],
-["Know how everyone really sees you","Never know what anyone thinks of you"],
-["Have a quiet life with no legacy","A chaotic life with a huge legacy"],
-["Always follow your heart","Always follow your head"],
-["Go back and say goodbye to someone you lost","Get one more ordinary day with them"],
-["Be free but lonely","Be loved but controlled"],
-["Discover a cure for a disease","Discover proof of alien life"],
-["Live in the moment always","Plan everything perfectly"],
-["Have every day be the same but good","Every day be unpredictable, good or bad"],
-["Forgive everyone easily","Never need forgiveness"],
-["Be completely self-sufficient","Be part of a tight community that depends on each other"],
-["Explore deep space","Explore the deep ocean"],
-["Have certainty about everything","Keep the mystery of everything"],
-["Be able to see 10 minutes into the future","See 10 years into the future, once"],
-["Live forever alone","Live a normal life with the people you love"],
-["Know your purpose","Choose your purpose"],
-["Have perfect knowledge of yourself","Have perfect understanding of others"]
-]},
-"gross": {"name":"Gross","emoji":"🤢","desc":"Not for the weak stomach","adult":false,"items":[
-["Eat a spoonful of live worms","Lick a public toilet seat"],
-["Drink a glass of pickle juice","Drink a glass of soy sauce"],
-["Have no toilet paper ever again","Have no toothpaste ever again"],
-["Smell like rotten eggs for a week","Have breath that smells like garbage for a month"],
-["Find a hair in every meal","Find a bug in one meal a month"],
-["Wear the same underwear for a month","Wear someone else's underwear for a day"],
-["Eat a raw onion like an apple","Eat a whole lemon, peel and all"],
-["Bathe in mud once a day","Never shower again but always smell okay somehow"],
-["Have sweaty palms forever","Have smelly feet forever"],
-["Chew someone else's gum","Use someone else's toothbrush"],
-["Step in dog poop barefoot","Get pooped on by a bird"],
-["Eat a cricket","Eat a cockroach that's been cooked"],
-["Clean a public bathroom with your toothbrush","Use that toothbrush once after"],
-["Sneeze every time you eat","Burp every time you speak"],
-["Have a permanent runny nose","Permanently itchy ears"],
-["Drink milk that expired a week ago","Eat bread with a little mold"],
-["Pop someone's pimple","Have someone pop yours"],
-["Smell your own armpit every hour","Smell someone else's feet once a day"],
-["Accidentally drink from a cup someone spat in","Accidentally eat a booger"],
-["Swim in a pool of jelly","Swim in a pool of gravy"],
-["Have toes for fingers","Fingers for toes"],
-["Eat cat food for a day","Eat dog food for a day"],
-["Have earwax that never stops","Have a nose that never stops running"],
-["Kiss a frog","Hold a slug in your mouth for 5 seconds"],
-["Sit on a warm toilet seat","Sit on a wet toilet seat"]
-]},
-"powers": {"name":"Superpowers","emoji":"⚡","desc":"Pick your power (and its catch)","adult":false,"items":[
-["Fly","Be invisible"],
-["Teleport","Read minds"],
-["Super strength","Super speed"],
-["Control time","Control weather"],
-["Breathe underwater","Talk to animals"],
-["Shapeshift into any animal","Shapeshift into any person"],
-["Heal others but get their pain","Never get hurt but can't heal anyone"],
-["Fly but only at walking speed","Teleport but only 10 meters at a time"],
-["Be invisible but naked","Fly but only while singing loudly"],
-["Read minds but can't turn it off","Be unreadable but can't read anyone"],
-["Never need sleep","Never need food"],
-["Control fire","Control water"],
-["Stop aging at 25","Live to 100 with full health"],
-["See through walls","Walk through walls"],
-["Have a perfect memory","Learn any skill instantly"],
-["Duplicate yourself","Shrink to the size of an ant"],
-["Super speed but you're always hungry","Super strength but you're always tired"],
-["Turn anything you touch into gold (no off switch)","Turn anything into food"],
-["Teleport anywhere, but only places you've been","Fly anywhere, but it takes normal time"],
-["Make plants grow instantly","Make anyone fall asleep instantly"],
-["Know every answer on every test","Never forget anything you read"],
-["Be able to undo one mistake per day","Predict one event per day"],
-["Speak every language","Play every instrument"],
-["Have night vision","Have super hearing"],
-["Change your appearance at will","Change your voice at will"],
-["Summon any food you want","Summon any object worth under $100"],
-["Freeze time for everyone but you for 1 hour a day","Speed time up when you're bored"],
-["Be bulletproof","Be able to fly"],
-["Control electricity","Control magnets"],
-["Have a pet dragon","Be a dragon one day a week"]
-]},
-"couples": {"name":"Couples","emoji":"💞","desc":"For the two of you","adult":false,"items":[
-["Go on a surprise trip planned by your partner","Plan the perfect surprise trip for your partner"],
-["Have a cozy night in","Have a fancy night out"],
-["Relive your first date","Fast-forward to see your life together in 10 years"],
-["Get a handwritten love letter","Get a surprise gift"],
-["Cuddle on the couch with a movie","Go for a long walk and talk"],
-["Cook dinner together","Order your favorite takeout"],
-["Travel the world together with a backpack","Live in a dream house and never travel"],
-["Always know what your partner is thinking","Always know what your partner is feeling"],
-["Have a pet together","Have a garden together"],
-["Wake up with breakfast in bed","Fall asleep with a back massage"],
-["Get a matching tattoo","Get matching outfits for a day"],
-["Go to a concert together","Go to a comedy show together"],
-["Move to a new country together","Stay close to family and friends"],
-["Have a weekly date night","Have a big trip once a year"],
-["Never argue but never fully agree","Argue sometimes but always make up stronger"],
-["Slow dance in the kitchen","Sing karaoke together in public"],
-["Live by the beach","Live in the mountains"],
-["Get a love song written about you","Get a painting of you two"],
-["Spend a weekend with no phones","Spend a weekend binge-watching a series"],
-["Have your partner plan every date","Plan every date yourself"],
-["Have a big wedding","Elope somewhere beautiful"],
-["Always fall asleep together","Always wake up together"],
-["Go on a road trip with no plan","Go on a vacation with a perfect itinerary"],
-["Read each other's diaries from age 15","Watch each other's most embarrassing videos"],
-["Have your partner's memories for a day","Have your partner's skills for a day"],
-["Take a cooking class together","Take a dance class together"],
-["Be the big spoon forever","Be the little spoon forever"],
-["Receive compliments every day","Receive a hug every hour"],
-["Win a couples game show","Win a couples dance competition"],
-["Know your partner's every secret","Have your partner know every one of yours"]
-]},
-"spicy": {"name":"Spicy 18+","emoji":"🌶️","desc":"Adults only","adult":true,"items":[
-["Have a steamy makeout in the rain","Have one in a car at a lookout"],
-["Be blindfolded","Do the blindfolding"],
-["Get a full-body massage that leads somewhere","Give one"],
-["Take a sexy shower together","Take a long candlelit bath together"],
-["Be teased slowly for an hour","Get straight to it"],
-["Get a lap dance","Give a lap dance"],
-["Sext all day before seeing each other","Have zero contact until the moment you meet"],
-["Try a new position every week","Perfect your favorite one"],
-["Have your partner whisper exactly what they want","Have them show you without a word"],
-["Morning sex","Late-night sex"],
-["Wear something sexy under regular clothes on a date","Have your partner wear it"],
-["Role-play strangers meeting at a bar","Role-play a fantasy of your partner's choosing"],
-["Be in control all night","Give up control all night"],
-["Try an edible body paint","Try a massage oil with warming effect"],
-["Have a quickie somewhere a little risky","Take hours somewhere completely private"],
-["Kisses only on the neck for 5 minutes","Kisses everywhere except the lips for 5 minutes"],
-["Get a naughty voice note in the middle of the day","Get a spicy photo in the middle of the day"],
-["Stay at a hotel just for the night","Turn your own bedroom into a hotel suite"],
-["Play strip poker","Play strip trivia"],
-["Share your wildest fantasy","Hear your partner's wildest fantasy"],
-["Use ice cubes","Use a feather"],
-["Make noise freely","Have to stay completely quiet"],
-["Be tied up with a silk scarf","Do the tying"],
-["Dance naked together in the living room","Cook dinner together in just aprons"],
-["Do it with the lights on","Do it by candlelight"],
-["Have your partner pick your outfit for a night","Pick your partner's outfit for a night"],
-["Try a new toy together","Take turns choosing what the other does"],
-["Have a full weekend in bed","Have spontaneous moments all week"],
-["Be kissed from head to toe","Kiss your partner from head to toe"],
-["Watch something steamy together","Read something steamy out loud to each other"]
-]}
+"tricky": {
+"name": "Tricky",
+"emoji": "🧠",
+"desc": "Genuinely hard choices",
+"adult": false,
+"items": [
+[
+"Know the date of your death",
+"Know the cause of your death"
+],
+[
+"Be able to rewind 10 seconds once a day",
+"Pause time for 10 seconds once a day"
+],
+[
+"Have $1 million now",
+"Have $50,000 a year for the rest of your life"
+],
+[
+"Always know when someone is lying",
+"Always get away with lying"
+],
+[
+"Lose all your memories from before today",
+"Never be able to make new long-term memories"
+],
+[
+"Be the smartest person in a room of idiots",
+"The least smart person in a room of geniuses"
+],
+[
+"Restart your life at 10 with all your current knowledge",
+"Get $10 million and keep your life as it is"
+],
+[
+"Know every language",
+"Be able to talk to animals"
+],
+[
+"Have everyone forget you exist for a year",
+"Have everyone remember your most embarrassing moment forever"
+],
+[
+"Live 200 years in average health",
+"Live 70 years in perfect health"
+],
+[
+"Be famous but hated",
+"Be unknown but loved by the few who know you"
+],
+[
+"Read everyone's thoughts all the time, no off switch",
+"Never know what anyone is thinking"
+],
+[
+"Save one stranger's life with no one knowing",
+"Get credit for saving 10 lives you didn't actually save"
+],
+[
+"Find true love but be poor",
+"Be rich but never find true love"
+],
+[
+"Be able to fix any broken object",
+"Be able to heal any minor injury"
+],
+[
+"Have a pause button for your life",
+"Have a rewind button for your life (but only once)"
+],
+[
+"Always say exactly what you think",
+"Never be able to speak your mind again"
+],
+[
+"Know the full history of every object you touch",
+"Know the future of every person you meet"
+],
+[
+"Win the lottery and lose it all in a year",
+"Never win anything but never lose anything"
+],
+[
+"Be stuck in a time loop of your best day",
+"Live forward normally with no do-overs"
+],
+[
+"Have unlimited free flights",
+"Have unlimited free food anywhere"
+],
+[
+"Get a do-over on one decision from your past",
+"Get a sneak peek at one decision in your future"
+],
+[
+"Never feel physical pain again",
+"Never feel sadness again"
+],
+[
+"Be born 100 years in the past",
+"Be born 100 years in the future"
+],
+[
+"Have a job you love that pays poorly",
+"A job you hate that pays incredibly well"
+],
+[
+"Give up the internet for a year",
+"Give up your phone and car for a year"
+],
+[
+"Always be 10 minutes late",
+"Always be 20 minutes early"
+],
+[
+"Only be able to whisper",
+"Only be able to shout"
+],
+[
+"Have your search history made public",
+"Have your text messages made public"
+],
+[
+"Know all the secrets of the universe but tell no one",
+"Know nothing more but be believed by everyone"
+],
+[
+"Spend a year alone on a comfortable island",
+"Spend a year never having a moment alone"
+],
+[
+"Be able to change the past but not see the future",
+"See the future but not change it"
+],
+[
+"Be the funniest person in every room",
+"Be the most attractive person in every room"
+],
+[
+"Lose your sense of taste",
+"Lose your sense of smell"
+],
+[
+"Give up music forever",
+"Give up movies and TV forever"
+],
+[
+"Have a photographic memory",
+"Be able to forget anything you want on command"
+],
+[
+"Always have to tell the truth",
+"Always have to lie, except to one person"
+],
+[
+"Be a famous historical figure's best friend",
+"Be your own great-grandchild's best friend"
+],
+[
+"Get paid to sleep",
+"Get paid to do whatever hobby you like most"
+],
+[
+"Wake up with a new skill every day you can't keep",
+"Master one skill of your choice permanently"
+],
+[
+"Know every secret your partner has ever kept",
+"Have your partner know every secret you've ever kept"
+],
+[
+"Get a 10% raise every year but never a promotion",
+"Get one huge promotion now and no raises after"
+],
+[
+"Be able to undo the last 5 minutes once a week",
+"Know the next 5 minutes once a day"
+],
+[
+"Live in a mansion in a boring town",
+"Live in a tiny apartment in your dream city"
+],
+[
+"Have everyone you meet instantly like you",
+"Have everyone you meet instantly trust you"
+],
+[
+"Lose the ability to read",
+"Lose the ability to speak"
+],
+[
+"Always know the right thing to say",
+"Always know the right thing to do"
+],
+[
+"Be able to talk your way out of anything",
+"Be able to fight your way out of anything"
+],
+[
+"Get one wish granted today",
+"Get three wishes granted in 20 years"
+],
+[
+"Have a perfect memory of every conversation",
+"Forget every argument you've ever had"
+],
+[
+"Be extremely lucky but not very smart",
+"Be extremely smart but very unlucky"
+],
+[
+"Have a guaranteed 8 hours of perfect sleep",
+"Need only 4 hours of sleep but wake up groggy"
+],
+[
+"Be the best player on a losing team",
+"The worst player on a winning team"
+],
+[
+"Know when every relationship you have will end",
+"Never know but always worry"
+],
+[
+"Have free rent forever",
+"Have free food forever"
+],
+[
+"Be able to see 5 seconds into the future",
+"Be able to rewind 5 seconds at will"
+],
+[
+"Speak to your past self once",
+"Get one letter from your future self"
+],
+[
+"Be ridiculously organized",
+"Be effortlessly creative"
+],
+[
+"Never feel embarrassed again",
+"Never feel jealous again"
+],
+[
+"Give up your favorite food forever",
+"Give up your favorite app forever"
+],
+[
+"Be stuck in traffic 2 hours a day",
+"Work 2 extra hours a day from home"
+],
+[
+"Know the truth behind every conspiracy theory",
+"Know the answer to any one question you choose"
+],
+[
+"Be famous for something embarrassing",
+"Be unknown for something amazing"
+],
+[
+"Have unlimited money but no free time",
+"Unlimited free time but just enough money"
+],
+[
+"Always win arguments even when you're wrong",
+"Always lose arguments even when you're right"
+],
+[
+"Be able to instantly learn any skill but forget one old skill each time",
+"Learn everything slowly the normal way"
+],
+[
+"Have a friend who always tells you the brutal truth",
+"A friend who always makes you feel good"
+],
+[
+"Be the first person to set foot on Mars",
+"Be the person who cures the common cold"
+],
+[
+"Never be able to use a phone again",
+"Never be able to watch a screen for fun again"
+],
+[
+"Have your life turned into a movie you can't edit",
+"Have it turned into a book you can't read"
+],
+[
+"Live without music",
+"Live without coffee and tea"
+],
+[
+"Have a pause button but age while paused",
+"Have no pause button at all"
+],
+[
+"Be stuck at age 18 forever",
+"Skip straight to age 40 now"
+],
+[
+"Always have exact change",
+"Always find a parking spot right at the door"
+],
+[
+"Know how much everyone around you earns",
+"Have everyone know how much you earn"
+],
+[
+"Be able to breathe in space",
+"Be able to survive in the deep ocean"
+],
+[
+"Have every door you walk through lead somewhere random",
+"Never be able to leave your city"
+],
+[
+"Be really good at every sport",
+"Be really good at every instrument"
+],
+[
+"Have the power to make one law",
+"Have the power to cancel one law"
+],
+[
+"Always feel slightly too hot",
+"Always feel slightly too cold"
+],
+[
+"Lose all your photos",
+"Lose all your messages and chats"
+],
+[
+"Be a genius in a field nobody cares about",
+"Be average in a field everyone admires"
+],
+[
+"Never get sick again",
+"Never get tired again"
+],
+[
+"Win an Olympic gold medal",
+"Win a Nobel Prize"
+],
+[
+"Be able to sing beautifully but only in the shower",
+"Dance perfectly but only when no one's watching"
+],
+[
+"Have one perfect day you relive once a year",
+"Have every day be pretty good"
+],
+[
+"Only be able to eat food you cook yourself",
+"Never be able to cook again"
+],
+[
+"Have a mute button for people",
+"Have a fast-forward button for boring moments"
+],
+[
+"Be the most popular person at work",
+"Be the most respected person at work"
+],
+[
+"Get to meet your favorite celebrity",
+"Get to meet your great-great-grandparents"
+],
+[
+"Have to read every terms and conditions in full",
+"Have to listen to every voicemail ever left for you"
+],
+[
+"Live in a world with no lies",
+"Live in a world with no secrets"
+],
+[
+"Have a sixth sense for danger",
+"Have a sixth sense for opportunity"
+],
+[
+"Instantly fall asleep whenever you want",
+"Instantly wake up fully alert whenever you want"
+],
+[
+"Have to say yes to every invitation",
+"Have to say no to every invitation"
+],
+[
+"Never be bored",
+"Never be stressed"
+],
+[
+"Know every language but no one believes you",
+"Know one language and be trusted completely"
+],
+[
+"Be the only person who remembers the old world after a reset",
+"Forget it like everyone else"
+],
+[
+"Have your mind read by everyone once a day",
+"Read one random person's mind once a day"
+],
+[
+"Be able to change one decision from your past",
+"Get one guaranteed right decision in the future"
+]
+]
+},
+"funny": {
+"name": "Funny",
+"emoji": "🤪",
+"desc": "Absurd and ridiculous",
+"adult": false,
+"items": [
+[
+"Have spaghetti for hair",
+"Sweat maple syrup"
+],
+[
+"Fight one horse-sized duck",
+"Fight 100 duck-sized horses"
+],
+[
+"Only walk sideways like a crab",
+"Only move by hopping on one foot"
+],
+[
+"Have a pause-able life soundtrack that everyone hears",
+"Have a narrator describing your actions out loud"
+],
+[
+"Sneeze confetti",
+"Burp bubbles"
+],
+[
+"Have fingers as long as your legs",
+"Have legs as short as your fingers"
+],
+[
+"Speak only in rhymes",
+"Speak only in questions"
+],
+[
+"Have a permanent clown nose",
+"Permanent clown shoes"
+],
+[
+"Laugh every time you hear a dog bark",
+"Cry every time you hear a doorbell"
+],
+[
+"Be chased by a slow zombie forever",
+"Be chased by a fast zombie for one hour"
+],
+[
+"Have a pet dinosaur the size of a cat",
+"Have a pet cat the size of a dinosaur"
+],
+[
+"Always smell like garlic",
+"Always smell like wet dog"
+],
+[
+"Have every song you hear stuck in your head for a week",
+"Never be able to remember any song"
+],
+[
+"Talk like a pirate at work",
+"Dress like a pirate at work"
+],
+[
+"Have a tiny elephant",
+"Have a giant hamster"
+],
+[
+"Turn into a potato for one hour a day",
+"Turn into a goose for one day a year"
+],
+[
+"Have your pet talk, but only to insult you",
+"Have your pet talk, but only about its bowel movements"
+],
+[
+"Have to sing everything you say",
+"Have to dance every time you move"
+],
+[
+"Wear wet socks forever",
+"Have a pebble in your shoe forever"
+],
+[
+"Have a voice like a chipmunk",
+"A voice like Darth Vader"
+],
+[
+"Be followed by a mariachi band everywhere",
+"Be followed by a seagull that steals your food"
+],
+[
+"Eat a spoonful of mayonnaise every morning",
+"Never eat anything with mayo again"
+],
+[
+"Have hiccups for a month",
+"Have the feeling you need to sneeze for a month"
+],
+[
+"Have your laugh replaced with a donkey's bray",
+"Have your sneeze replaced with an air horn"
+],
+[
+"Be able to fly but only 1 foot off the ground",
+"Be invisible but only when no one's looking"
+],
+[
+"Have a never-ending supply of pizza but it's always cold",
+"Hot pizza but only once a year"
+],
+[
+"Have eyebrows that move on their own",
+"Ears that wiggle every time you lie"
+],
+[
+"Always have to enter rooms with a dramatic entrance",
+"Always have to leave rooms with a cartwheel"
+],
+[
+"Be a giant hamster in a normal world",
+"Be a normal person in a world of giant hamsters"
+],
+[
+"Have the ability to talk to pigeons but they're all rude",
+"Understand cats but they ignore you"
+],
+[
+"Be allergic to Wi-Fi",
+"Be allergic to chairs"
+],
+[
+"Have an embarrassing ringtone you can never change",
+"An embarrassing wallpaper everyone can see"
+],
+[
+"Only eat with chopsticks, including soup",
+"Only eat with a ladle"
+],
+[
+"Have a personal theme song play when you enter a room",
+"Have a laugh track play after everything you say"
+],
+[
+"Fart loudly every time you stand up",
+"Burp loudly every time you sit down"
+],
+[
+"Have to use a tuba instead of a phone",
+"Have to use a carrier pigeon instead of texts"
+],
+[
+"Have a pet goldfish that judges you out loud",
+"A pet parrot that only repeats your worst moments"
+],
+[
+"Always sound like you just inhaled helium",
+"Always sound like you're narrating a movie trailer"
+],
+[
+"Be unable to stop winking",
+"Be unable to stop doing finger guns"
+],
+[
+"Sneeze every time someone says your name",
+"Hiccup every time you lie"
+],
+[
+"Have your shadow do its own thing",
+"Have your reflection be 3 seconds late"
+],
+[
+"Only be able to wear crocs",
+"Only be able to wear flip-flops in the snow"
+],
+[
+"Have a tail that wags when you're happy",
+"Ears that droop when you're sad"
+],
+[
+"Be followed by a dramatic spotlight",
+"Be followed by a sad trombone sound when you mess up"
+],
+[
+"Have every chair you sit on make a fart noise",
+"Have every door you open creak like a horror movie"
+],
+[
+"Speak only in movie quotes",
+"Speak only in song titles"
+],
+[
+"Have a cat that thinks it's a dog",
+"A dog that thinks it's a cat"
+],
+[
+"Have to hop everywhere like a kangaroo",
+"Have to waddle everywhere like a penguin"
+],
+[
+"Have glitter permanently on your face",
+"Have permanent marker doodles on your arms"
+],
+[
+"Be stuck in an elevator with a mime",
+"With someone who won't stop telling knock-knock jokes"
+],
+[
+"Get a tattoo of the last thing you ate",
+"Of the last person you texted"
+],
+[
+"Have uncontrollable dance moves when you hear a beat",
+"Uncontrollable laughter when someone falls"
+],
+[
+"Be a famous influencer for unboxing potatoes",
+"For reviewing different types of air"
+],
+[
+"Have hands that are always sticky",
+"Feet that are always damp"
+],
+[
+"Only be able to communicate through interpretive dance",
+"Through charades"
+],
+[
+"Have to shout 'plot twist!' whenever something surprises you",
+"Have to clap whenever someone sits down"
+],
+[
+"Wake up every morning with a random new hairstyle",
+"Wake up with a random accent for the day"
+],
+[
+"Have an evil twin who's really nice",
+"Have a nice twin who's secretly evil"
+],
+[
+"Ride a giant snail to work",
+"Ride a tiny horse that's very slow"
+],
+[
+"Have every photo of you come out blurry",
+"Have your eyes closed in every photo"
+],
+[
+"Be chased by geese once a week",
+"Be dive-bombed by a pigeon once a day"
+],
+[
+"Have a nose that honks when touched",
+"Elbows that squeak when you bend them"
+],
+[
+"Only eat foods that are blue",
+"Only eat foods that are beige"
+],
+[
+"Have to walk backwards everywhere",
+"Have to crawl up every staircase"
+],
+[
+"Have a robot butler who is very rude",
+"A ghost roommate who is very polite"
+],
+[
+"Talk to plants but they gossip about you",
+"Talk to furniture but it complains all day"
+],
+[
+"Always have to wear a superhero cape",
+"Always have to wear a tiara"
+],
+[
+"Have your phone autocorrect everything to 'banana'",
+"Have your keyboard type in random emojis"
+],
+[
+"Live in a house made of cheese",
+"A house made of jelly"
+],
+[
+"Have everything you say come out as a question?",
+"Have everything you say come out in ALL CAPS"
+],
+[
+"Have a laugh like a hyena",
+"A sneeze like a kitten"
+],
+[
+"Be the world's best whistler",
+"The world's best yodeler"
+],
+[
+"Have a mustache that grows back in 10 minutes",
+"Eyebrows that change color with your mood"
+],
+[
+"Wear a full suit of armor every day",
+"Wear a giant inflatable costume every day"
+],
+[
+"Have to end every sentence with 'just kidding'",
+"Begin every sentence with 'Ladies and gentlemen'"
+],
+[
+"Be stuck in a room with a hundred kittens",
+"A room with one very grumpy llama"
+],
+[
+"Have the ability to turn into a chair",
+"The ability to turn into a lamp"
+],
+[
+"Smell everything as if it were pizza",
+"Taste everything as if it were broccoli"
+],
+[
+"Have to use a spoon for everything",
+"Have to use tiny tongs for everything"
+],
+[
+"Accidentally like an ex's photo from 8 years ago",
+"Accidentally send a voice note of you singing"
+],
+[
+"Have a never-ending supply of rubber ducks",
+"A never-ending supply of whoopee cushions"
+],
+[
+"Be a professional pillow fluffer",
+"A professional bubble wrap popper"
+],
+[
+"Have your grandma narrate your dates",
+"Have your boss narrate your weekends"
+],
+[
+"Only be able to sit on bean bags",
+"Only be able to sleep in a hammock"
+],
+[
+"Always have a popcorn kernel stuck in your teeth",
+"Always have a slightly untied shoe"
+],
+[
+"Be a talking dog that no one listens to",
+"A silent person who understands every animal"
+],
+[
+"Have a superpower that only works on Tuesdays",
+"A superpower that only works when you're sneezing"
+],
+[
+"Find out your pet has a secret social media account",
+"Find out your pet has a secret family"
+],
+[
+"Wear socks on your hands for a week",
+"Wear your shoes on the wrong feet for a week"
+],
+[
+"Turn into a pumpkin at midnight",
+"Turn into a frog whenever you get kissed"
+],
+[
+"Have a theme song only you can hear",
+"A theme song only everyone else can hear"
+],
+[
+"Have a sock puppet that tells the truth",
+"A magic 8-ball that's always wrong"
+],
+[
+"Be famous for the world's worst haircut",
+"For the world's loudest sneeze"
+],
+[
+"Live on a planet where it rains soup",
+"A planet where it snows popcorn"
+],
+[
+"Have all your teeth replaced with piano keys",
+"Your fingernails replaced with tiny mirrors"
+],
+[
+"Be a snail racing champion",
+"A competitive thumb wrestler"
+]
+]
+},
+"deep": {
+"name": "Deep",
+"emoji": "🌌",
+"desc": "Big questions, real thinking",
+"adult": false,
+"items": [
+[
+"Know the meaning of life",
+"Know if there's life after death"
+],
+[
+"Be remembered for 1,000 years for something small",
+"Change the world massively and be forgotten"
+],
+[
+"Have a life full of adventure",
+"Have a life full of peace"
+],
+[
+"Relive your happiest memory",
+"Erase your worst memory"
+],
+[
+"Never be able to lie",
+"Never be able to trust anyone fully"
+],
+[
+"Have one true best friend",
+"Have 100 good friends"
+],
+[
+"Live without fear",
+"Live without regret"
+],
+[
+"Know everything about the past",
+"Know everything about the future"
+],
+[
+"Be deeply wise",
+"Be endlessly happy"
+],
+[
+"End world hunger",
+"End all wars"
+],
+[
+"Have a guaranteed comfortable life",
+"Gamble for an extraordinary one"
+],
+[
+"Talk to your younger self for 10 minutes",
+"Talk to your older self for 10 minutes"
+],
+[
+"Be loved by many but never truly known",
+"Be truly known by one person"
+],
+[
+"Live in a world without art",
+"Live in a world without science"
+],
+[
+"Know how everyone really sees you",
+"Never know what anyone thinks of you"
+],
+[
+"Have a quiet life with no legacy",
+"A chaotic life with a huge legacy"
+],
+[
+"Always follow your heart",
+"Always follow your head"
+],
+[
+"Go back and say goodbye to someone you lost",
+"Get one more ordinary day with them"
+],
+[
+"Be free but lonely",
+"Be loved but controlled"
+],
+[
+"Discover a cure for a disease",
+"Discover proof of alien life"
+],
+[
+"Live in the moment always",
+"Plan everything perfectly"
+],
+[
+"Have every day be the same but good",
+"Every day be unpredictable, good or bad"
+],
+[
+"Forgive everyone easily",
+"Never need forgiveness"
+],
+[
+"Be completely self-sufficient",
+"Be part of a tight community that depends on each other"
+],
+[
+"Explore deep space",
+"Explore the deep ocean"
+],
+[
+"Have certainty about everything",
+"Keep the mystery of everything"
+],
+[
+"Be able to see 10 minutes into the future",
+"See 10 years into the future, once"
+],
+[
+"Live forever alone",
+"Live a normal life with the people you love"
+],
+[
+"Know your purpose",
+"Choose your purpose"
+],
+[
+"Have perfect knowledge of yourself",
+"Have perfect understanding of others"
+],
+[
+"Be remembered as kind",
+"Be remembered as brilliant"
+],
+[
+"Know exactly how much time you have left",
+"Live with no idea at all"
+],
+[
+"Have one great love",
+"Have many good loves"
+],
+[
+"Be at peace with your past",
+"Be excited about your future"
+],
+[
+"Live a long ordinary life",
+"A short extraordinary one"
+],
+[
+"Be understood",
+"Be admired"
+],
+[
+"Have the courage to always speak up",
+"The wisdom to know when to stay quiet"
+],
+[
+"Lose your sense of humor",
+"Lose your sense of wonder"
+],
+[
+"Make your parents proud",
+"Make your younger self proud"
+],
+[
+"Be completely honest with everyone",
+"Be completely honest with yourself"
+],
+[
+"Know what others really think of you",
+"Never have to care what others think"
+],
+[
+"Live in the city where you were born forever",
+"Never be allowed to return there"
+],
+[
+"Have more time",
+"Have more energy"
+],
+[
+"Find your purpose at 20",
+"Find it at 60 and have it be bigger"
+],
+[
+"Be the person who gives advice",
+"The person who receives it"
+],
+[
+"Change one thing about the world",
+"Change one thing about yourself"
+],
+[
+"Forget your biggest achievement",
+"Forget your biggest heartbreak"
+],
+[
+"Spend a year traveling alone",
+"Spend a year at home with the people you love"
+],
+[
+"Be surrounded by people who challenge you",
+"By people who comfort you"
+],
+[
+"Live with certainty but no freedom",
+"Freedom but no certainty"
+],
+[
+"Be someone's first love",
+"Be someone's last love"
+],
+[
+"See your life from someone else's eyes for a day",
+"See someone else's life through theirs"
+],
+[
+"Leave behind a lot of money",
+"Leave behind a lot of stories"
+],
+[
+"Be loved for who you are",
+"Be loved for what you do"
+],
+[
+"Feel everything deeply",
+"Feel everything lightly"
+],
+[
+"Know the answer to every question you've ever had",
+"Keep the curiosity of not knowing"
+],
+[
+"Have a second chance at a relationship",
+"A second chance at a career"
+],
+[
+"Be the reason someone smiled today",
+"The reason someone changed their life"
+],
+[
+"Grow old with your best friend",
+"Grow old with your soulmate (if they're different people)"
+],
+[
+"Have a life full of beautiful moments no one sees",
+"A life full of impressive moments everyone sees"
+],
+[
+"Be fearless",
+"Be content"
+],
+[
+"Go back and give your teenage self one sentence",
+"Get one sentence from your 80-year-old self"
+],
+[
+"Live in a world without religion",
+"A world without nations"
+],
+[
+"Be forgiven for everything",
+"Be able to forgive everything"
+],
+[
+"Have answers but no questions",
+"Questions but no answers"
+],
+[
+"Never lose anyone you love",
+"Never be lonely"
+],
+[
+"Have lived in a different century",
+"Live to see the next century"
+],
+[
+"Experience the best day of your life again",
+"Experience a day you've never had before"
+],
+[
+"Be brave in big moments",
+"Be patient in small moments"
+],
+[
+"Discover a hidden talent at 50",
+"Never know you had one"
+],
+[
+"Live where you're needed",
+"Live where you're happy"
+],
+[
+"Have a life of comfort",
+"A life of meaning that's often uncomfortable"
+],
+[
+"Be remembered by many for a little while",
+"By a few for a very long time"
+],
+[
+"Hear the truth even when it hurts",
+"Be protected from painful truths"
+],
+[
+"Fix a mistake you made",
+"Prevent a mistake someone else will make"
+],
+[
+"Know your soulmate's name now",
+"Meet them by surprise"
+],
+[
+"Feel your age on the inside",
+"Feel young forever on the inside"
+],
+[
+"Be fully present but forget a lot",
+"Remember everything but always be distracted"
+],
+[
+"Have a mentor who changes your life",
+"Be the mentor who changes someone else's"
+],
+[
+"See the world as it really is",
+"See the world as you wish it was"
+],
+[
+"Restart your life with your current knowledge at 15",
+"Keep going from today"
+],
+[
+"Be a hero nobody knows about",
+"A villain everybody thinks is a hero"
+],
+[
+"Know your parents as kids",
+"Know your future kids as adults"
+],
+[
+"Be at the top of a mountain alone",
+"At the bottom with everyone you love"
+],
+[
+"Build something that lasts",
+"Experience something unforgettable"
+],
+[
+"Have a quiet mind",
+"Have a creative mind"
+],
+[
+"Live in harmony with nature",
+"Live at the edge of technology"
+],
+[
+"Say goodbye properly to everyone",
+"Never have to say goodbye at all"
+],
+[
+"Keep all your memories but lose your future plans",
+"Keep your plans but lose your memories"
+],
+[
+"Choose your own death",
+"Let it come naturally"
+]
+]
+},
+"gross": {
+"name": "Gross",
+"emoji": "🤢",
+"desc": "Not for the weak stomach",
+"adult": false,
+"items": [
+[
+"Eat a spoonful of live worms",
+"Lick a public toilet seat"
+],
+[
+"Drink a glass of pickle juice",
+"Drink a glass of soy sauce"
+],
+[
+"Have no toilet paper ever again",
+"Have no toothpaste ever again"
+],
+[
+"Smell like rotten eggs for a week",
+"Have breath that smells like garbage for a month"
+],
+[
+"Find a hair in every meal",
+"Find a bug in one meal a month"
+],
+[
+"Wear the same underwear for a month",
+"Wear someone else's underwear for a day"
+],
+[
+"Eat a raw onion like an apple",
+"Eat a whole lemon, peel and all"
+],
+[
+"Bathe in mud once a day",
+"Never shower again but always smell okay somehow"
+],
+[
+"Have sweaty palms forever",
+"Have smelly feet forever"
+],
+[
+"Chew someone else's gum",
+"Use someone else's toothbrush"
+],
+[
+"Step in dog poop barefoot",
+"Get pooped on by a bird"
+],
+[
+"Eat a cricket",
+"Eat a cockroach that's been cooked"
+],
+[
+"Clean a public bathroom with your toothbrush",
+"Use that toothbrush once after"
+],
+[
+"Sneeze every time you eat",
+"Burp every time you speak"
+],
+[
+"Have a permanent runny nose",
+"Permanently itchy ears"
+],
+[
+"Drink milk that expired a week ago",
+"Eat bread with a little mold"
+],
+[
+"Pop someone's pimple",
+"Have someone pop yours"
+],
+[
+"Smell your own armpit every hour",
+"Smell someone else's feet once a day"
+],
+[
+"Accidentally drink from a cup someone spat in",
+"Accidentally eat a booger"
+],
+[
+"Swim in a pool of jelly",
+"Swim in a pool of gravy"
+],
+[
+"Have toes for fingers",
+"Fingers for toes"
+],
+[
+"Eat cat food for a day",
+"Eat dog food for a day"
+],
+[
+"Have earwax that never stops",
+"Have a nose that never stops running"
+],
+[
+"Kiss a frog",
+"Hold a slug in your mouth for 5 seconds"
+],
+[
+"Sit on a warm toilet seat",
+"Sit on a wet toilet seat"
+],
+[
+"Eat a spoonful of ketchup with every meal",
+"A spoonful of mustard with every dessert"
+],
+[
+"Find a toenail in your soup",
+"A hair in your sandwich"
+],
+[
+"Never brush your teeth again",
+"Never wash your hair again"
+],
+[
+"Drink a smoothie made from leftovers",
+"A smoothie made from a stranger's fridge"
+],
+[
+"Walk barefoot through a gym locker room",
+"Through a fast food kitchen floor"
+],
+[
+"Wear socks someone else just wore",
+"Shoes someone else wore for a year"
+],
+[
+"Smell like onions for a day",
+"Smell like fish for an hour"
+],
+[
+"Lick a dirty doorknob",
+"Lick the bottom of your shoe"
+],
+[
+"Sleep on sheets that haven't been washed in a year",
+"Use a towel that's never been washed"
+],
+[
+"Eat a bowl of slugs (cooked)",
+"Eat a bowl of grasshoppers (raw)"
+],
+[
+"Have a nosebleed every time you laugh",
+"Sweat buckets every time you talk"
+],
+[
+"Share a toothbrush with your best friend",
+"Share a razor with a stranger"
+],
+[
+"Eat a rotten apple",
+"Drink sour milk"
+],
+[
+"Get sneezed on by a stranger",
+"Coughed on by a toddler"
+],
+[
+"Clean a portable toilet",
+"Clean a garbage truck"
+],
+[
+"Have bad breath that no one tells you about",
+"Body odor that everyone tells you about"
+],
+[
+"Eat a hot dog found on the floor",
+"A cookie found in a car seat"
+],
+[
+"Taste your own earwax",
+"Taste your own belly button lint"
+],
+[
+"Find a spider in your shoe",
+"A cockroach in your cereal"
+],
+[
+"Have permanently greasy hair",
+"Permanently flaky skin"
+],
+[
+"Step on a slug barefoot",
+"Squish a worm between your toes"
+],
+[
+"Eat a raw egg every morning",
+"Eat a whole raw garlic bulb once a week"
+],
+[
+"Have someone else's sweat drip on you",
+"Have someone else's spit land on you"
+],
+[
+"Swim in a lake full of seaweed",
+"In a pool full of other people's hair"
+],
+[
+"Drink pond water",
+"Drink water from a fish tank"
+],
+[
+"Never wash your hands after the bathroom for a day",
+"Never use deodorant for a month"
+],
+[
+"Have a pimple on your nose for a year",
+"A cold sore for a year"
+],
+[
+"Use a public restroom with no lock",
+"One with no toilet paper"
+],
+[
+"Eat cereal with orange juice",
+"Eat cereal with water"
+],
+[
+"Bite into a moldy sandwich",
+"Bite into a bug-filled apple"
+],
+[
+"Smell a skunk up close",
+"Smell a dumpster in summer"
+],
+[
+"Wear the same shirt for two weeks",
+"The same jeans for two months"
+],
+[
+"Eat a spoonful of hair gel",
+"A spoonful of toothpaste"
+],
+[
+"Pick up dog poop with your hand (in a bag)",
+"Clean a litter box with no gloves"
+],
+[
+"Burp the alphabet in a meeting",
+"Fart loudly in a quiet library"
+],
+[
+"Get licked by a cow",
+"Get slobbered on by a Saint Bernard"
+],
+[
+"Have stinky feet that everyone notices",
+"Stinky breath that only your partner notices"
+],
+[
+"Eat fried tarantula",
+"Eat fermented shark"
+],
+[
+"Find a band-aid in your salad",
+"Find a fingernail in your fries"
+],
+[
+"Drink a glass of fish sauce",
+"A glass of vinegar"
+],
+[
+"Have your sweat smell like vinegar",
+"Your breath smell like cheese"
+],
+[
+"Sleep in a bed full of crumbs",
+"A bed full of sand"
+],
+[
+"Reuse dental floss",
+"Reuse a tissue"
+],
+[
+"Pop a stranger's blister",
+"Have a stranger pop yours"
+],
+[
+"Smell old gym bag every morning",
+"Smell a fridge that lost power for a week once"
+],
+[
+"Eat a cold leftover pizza from 4 days ago",
+"Eat a fresh pizza dropped on the street"
+],
+[
+"Get covered in slime",
+"Get covered in mud"
+],
+[
+"Chew gum found under a desk",
+"Drink from a cup with lipstick that isn't yours"
+],
+[
+"Let a snail crawl across your face",
+"Let a cockroach crawl on your arm"
+],
+[
+"Have your hiccups taste like your last meal",
+"Your burps sound like a foghorn"
+],
+[
+"Find a mouse in your kitchen",
+"A bat in your bedroom"
+],
+[
+"Lick a sweaty armpit",
+"Lick a stranger's elbow"
+],
+[
+"Never clip your toenails",
+"Never clip your fingernails"
+],
+[
+"Drink a soda that a fly drowned in",
+"Eat a burger a fly landed on"
+],
+[
+"Eat a spoonful of cat food",
+"A spoonful of fish food"
+]
+]
+},
+"powers": {
+"name": "Superpowers",
+"emoji": "⚡",
+"desc": "Pick your power (and its catch)",
+"adult": false,
+"items": [
+[
+"Fly",
+"Be invisible"
+],
+[
+"Teleport",
+"Read minds"
+],
+[
+"Super strength",
+"Super speed"
+],
+[
+"Control time",
+"Control weather"
+],
+[
+"Breathe underwater",
+"Talk to animals"
+],
+[
+"Shapeshift into any animal",
+"Shapeshift into any person"
+],
+[
+"Heal others but get their pain",
+"Never get hurt but can't heal anyone"
+],
+[
+"Fly but only at walking speed",
+"Teleport but only 10 meters at a time"
+],
+[
+"Be invisible but naked",
+"Fly but only while singing loudly"
+],
+[
+"Read minds but can't turn it off",
+"Be unreadable but can't read anyone"
+],
+[
+"Never need sleep",
+"Never need food"
+],
+[
+"Control fire",
+"Control water"
+],
+[
+"Stop aging at 25",
+"Live to 100 with full health"
+],
+[
+"See through walls",
+"Walk through walls"
+],
+[
+"Have a perfect memory",
+"Learn any skill instantly"
+],
+[
+"Duplicate yourself",
+"Shrink to the size of an ant"
+],
+[
+"Super speed but you're always hungry",
+"Super strength but you're always tired"
+],
+[
+"Turn anything you touch into gold (no off switch)",
+"Turn anything into food"
+],
+[
+"Teleport anywhere, but only places you've been",
+"Fly anywhere, but it takes normal time"
+],
+[
+"Make plants grow instantly",
+"Make anyone fall asleep instantly"
+],
+[
+"Know every answer on every test",
+"Never forget anything you read"
+],
+[
+"Be able to undo one mistake per day",
+"Predict one event per day"
+],
+[
+"Speak every language",
+"Play every instrument"
+],
+[
+"Have night vision",
+"Have super hearing"
+],
+[
+"Change your appearance at will",
+"Change your voice at will"
+],
+[
+"Summon any food you want",
+"Summon any object worth under $100"
+],
+[
+"Freeze time for everyone but you for 1 hour a day",
+"Speed time up when you're bored"
+],
+[
+"Be bulletproof",
+"Be able to fly"
+],
+[
+"Control electricity",
+"Control magnets"
+],
+[
+"Have a pet dragon",
+"Be a dragon one day a week"
+],
+[
+"Be able to pause music in other people's headphones",
+"Change the channel on any TV you see"
+],
+[
+"Never get lost",
+"Never lose anything"
+],
+[
+"Make anyone tell the truth for one minute",
+"Make anyone forget the last minute"
+],
+[
+"Glow in the dark at will",
+"Become see-through at will"
+],
+[
+"Jump 10 meters high",
+"Run 100 km/h"
+],
+[
+"Have a photographic memory for faces",
+"For numbers"
+],
+[
+"Instantly dry off after getting wet",
+"Never feel cold"
+],
+[
+"Make it rain anywhere",
+"Make the sun come out anywhere"
+],
+[
+"Communicate with machines",
+"Communicate with plants"
+],
+[
+"Teleport but only to places you've seen in photos",
+"Fly but only at night"
+],
+[
+"Read any book in 1 minute",
+"Watch any movie in 1 minute and remember it all"
+],
+[
+"Summon your phone from anywhere",
+"Summon your keys from anywhere"
+],
+[
+"Never need to charge your devices",
+"Never need to fill your gas tank"
+],
+[
+"Be a perfect cook without trying",
+"A perfect singer without trying"
+],
+[
+"Feel what others feel",
+"Make others feel what you feel"
+],
+[
+"Turn invisible but only when holding your breath",
+"Fly but only while laughing"
+],
+[
+"Speak to the dead once a year",
+"See the future once a year"
+],
+[
+"Make any plant bloom instantly",
+"Make any animal trust you instantly"
+],
+[
+"Breathe fire",
+"Shoot ice from your hands"
+],
+[
+"Be able to sleep anywhere instantly",
+"Be able to wake up anyone instantly"
+],
+[
+"Have X-ray vision but only through clothes",
+"Super hearing but only for gossip"
+],
+[
+"Clone your favorite meal infinitely",
+"Clone your favorite pair of shoes infinitely"
+],
+[
+"Have super strength for 1 hour a day",
+"Super speed for 10 minutes a day"
+],
+[
+"Telekinesis but only for objects lighter than a pencil",
+"Teleportation but only within your house"
+],
+[
+"Instantly calm anyone down",
+"Instantly make anyone laugh"
+],
+[
+"Never forget a name",
+"Never forget a birthday"
+],
+[
+"Have a built-in GPS",
+"A built-in translator"
+],
+[
+"Walk on water",
+"Walk on walls"
+],
+[
+"Control your dreams every night",
+"Remember every dream you've ever had"
+],
+[
+"Know the location of any lost item",
+"Know the location of any person"
+],
+[
+"Become any age you want for a day",
+"Become any animal you want for a day"
+],
+[
+"Have a magic closet that always has the perfect outfit",
+"A magic fridge that always has the perfect snack"
+],
+[
+"Control the volume of the world",
+"Control the brightness of the world"
+],
+[
+"Make yourself taller or shorter at will",
+"Make yourself older or younger at will"
+],
+[
+"Sense when someone is lying",
+"Sense when someone has a crush on you"
+],
+[
+"Have a personal raincloud that follows enemies",
+"A personal sunbeam that follows you"
+],
+[
+"Never need a haircut",
+"Never need to shave"
+],
+[
+"Turn any liquid into coffee",
+"Turn any liquid into wine"
+],
+[
+"Draw anything and have it come to life for 1 minute",
+"Say anything and have it happen at 1% strength"
+],
+[
+"Stop time for 5 seconds anytime",
+"Rewind time 5 seconds anytime"
+],
+[
+"Have unbreakable bones",
+"Never feel pain"
+],
+[
+"Make any machine work perfectly",
+"Make any person work perfectly with you"
+],
+[
+"Grow wings",
+"Grow gills"
+],
+[
+"See every color that exists, even ones humans can't",
+"Hear every sound that exists, even ones humans can't"
+],
+[
+"Know every recipe",
+"Know every song"
+],
+[
+"Become a wolf at full moon (and like it)",
+"Become a vampire (no sunlight, no garlic)"
+],
+[
+"Have perfect aim",
+"Have perfect balance"
+],
+[
+"Talk to your pet for 10 minutes a day",
+"Have your pet live as long as you"
+],
+[
+"Control fire but only candle-sized",
+"Control water but only cup-sized"
+],
+[
+"Pass any exam without studying",
+"Win any game without practice"
+],
+[
+"Be the strongest person alive",
+"Be the fastest thinker alive"
+],
+[
+"Turn back into a kid once a week",
+"Turn into your 80-year-old self once a week"
+],
+[
+"Have a pocket dimension the size of a room",
+"A door that opens anywhere once a day"
+],
+[
+"Never be hungry",
+"Never be thirsty"
+],
+[
+"Have super smell",
+"Have super taste"
+],
+[
+"Be immune to all poisons",
+"Be immune to all diseases"
+],
+[
+"Teleport other people",
+"Teleport objects"
+],
+[
+"Move things with your mind but get a headache",
+"Read minds but hear everything at once"
+],
+[
+"Have a never-empty wallet (just $20)",
+"A never-empty phone battery"
+],
+[
+"Make every red light turn green",
+"Make every line you're in move fastest"
+]
+]
+},
+"food": {
+"name": "Food & Drink",
+"emoji": "🍕",
+"desc": "Delicious and disgusting dilemmas",
+"adult": false,
+"items": [
+[
+"Only eat breakfast foods forever",
+"Never eat breakfast foods again"
+],
+[
+"Give up pizza forever",
+"Give up tacos forever"
+],
+[
+"Only drink water for the rest of your life",
+"Only drink one other drink of your choice"
+],
+[
+"Eat the same meal every day for a year",
+"Never eat the same meal twice in a year"
+],
+[
+"Have unlimited sushi",
+"Have unlimited burgers"
+],
+[
+"Give up cheese",
+"Give up chocolate"
+],
+[
+"Always have to eat with your hands",
+"Always have to eat with chopsticks"
+],
+[
+"Eat only sweet foods",
+"Eat only salty foods"
+],
+[
+"Have every meal be slightly too spicy",
+"Every meal be slightly too bland"
+],
+[
+"Be a world-class chef",
+"Be a world-class food critic"
+],
+[
+"Never eat dessert again",
+"Only eat dessert for dinner"
+],
+[
+"Eat a bug once a week",
+"Eat only kale once a week"
+],
+[
+"Have a personal chef",
+"Have a personal bartender"
+],
+[
+"Give up coffee",
+"Give up alcohol"
+],
+[
+"Only eat food from your home country",
+"Never eat food from your home country again"
+],
+[
+"Eat cold pizza forever",
+"Eat warm salad forever"
+],
+[
+"Live without bread",
+"Live without rice"
+],
+[
+"Have fries with everything",
+"Have hot sauce with everything"
+],
+[
+"Only eat with a spork",
+"Only eat from a frisbee"
+],
+[
+"Try every food in the world once",
+"Eat your favorite food every day"
+],
+[
+"Lose your sense of taste for sweet",
+"Lose your sense of taste for salty"
+],
+[
+"Have an endless supply of ice cream",
+"An endless supply of popcorn"
+],
+[
+"Eat a raw onion every day",
+"Drink a glass of pickle juice every day"
+],
+[
+"Only be allowed to eat at chain restaurants",
+"Only be allowed to eat food you cook yourself"
+],
+[
+"Cook dinner for your partner's whole family",
+"Have them cook for yours"
+],
+[
+"Give up ketchup",
+"Give up mayonnaise"
+],
+[
+"Eat soup with a fork",
+"Eat cereal with a knife"
+],
+[
+"Have every food taste like chicken",
+"Have every drink taste like milk"
+],
+[
+"Never eat fast food again",
+"Only eat fast food"
+],
+[
+"Be banned from all buffets",
+"Be banned from all food trucks"
+],
+[
+"Eat pineapple on everything",
+"Never eat pineapple again"
+],
+[
+"Have a fridge that never runs out",
+"A pantry that never runs out"
+],
+[
+"Only eat foods that start with P",
+"Only eat foods that start with C"
+],
+[
+"Win a lifetime supply of pizza",
+"A lifetime supply of your favorite candy"
+],
+[
+"Live next to a bakery",
+"Live next to a taco stand"
+],
+[
+"Eat a ghost pepper",
+"Eat a whole lemon"
+],
+[
+"Never eat chicken again",
+"Never eat beef again"
+],
+[
+"Have only one spice for the rest of your life",
+"Have every spice but no salt"
+],
+[
+"Always have to finish your plate",
+"Never be allowed to finish your plate"
+],
+[
+"Have a cooking show",
+"Have a restaurant named after you"
+],
+[
+"Only eat foods that are green",
+"Only eat foods that are red"
+],
+[
+"Drink a cup of olive oil",
+"Eat a stick of butter"
+],
+[
+"Have pancakes for every meal",
+"Have pasta for every meal"
+],
+[
+"Eat a durian",
+"Eat blue cheese"
+],
+[
+"Have a chocolate fountain at home",
+"A soft-serve machine at home"
+],
+[
+"Only eat street food",
+"Only eat at fancy restaurants"
+],
+[
+"Give up snacks",
+"Give up second helpings"
+],
+[
+"Have a mug that always refills with coffee",
+"A plate that always refills with fries"
+],
+[
+"Eat breakfast in bed every day",
+"Have a midnight snack every night"
+],
+[
+"Never eat potatoes in any form again",
+"Never eat tomatoes in any form again"
+],
+[
+"Only drink smoothies for a month",
+"Only eat soup for a month"
+],
+[
+"Eat a mystery dish every day",
+"Eat a dish you dislike once a week"
+],
+[
+"Have a sweet tooth you can never satisfy",
+"A salt craving you can never satisfy"
+],
+[
+"Have to eat everything frozen",
+"Have to eat everything boiling hot"
+],
+[
+"Live without gallo pinto",
+"Live without empanadas"
+],
+[
+"Eat ice cream in winter only",
+"Eat soup in summer only"
+],
+[
+"Give up eggs",
+"Give up bacon"
+],
+[
+"Have to taste everything before your partner eats it",
+"Have your partner taste everything first"
+],
+[
+"Eat a meal designed by a 5-year-old",
+"A meal designed by a robot"
+],
+[
+"Only drink sparkling water",
+"Only drink flat soda"
+],
+[
+"Never eat out again",
+"Never cook again"
+],
+[
+"Have every meal be a surprise",
+"Plan every meal a month ahead"
+],
+[
+"Eat the world's spiciest wing",
+"Eat the world's sourest candy"
+],
+[
+"Give up all fruit",
+"Give up all vegetables"
+],
+[
+"Have a candy store at home",
+"A cheese cave at home"
+],
+[
+"Eat dinner in total darkness",
+"Eat dinner on a moving train"
+],
+[
+"Have every sandwich be soggy",
+"Have every chip be stale"
+],
+[
+"Only eat foods you can eat with a spoon",
+"Only foods you can eat with your hands"
+],
+[
+"Learn to make perfect sushi",
+"Learn to make perfect pasta from scratch"
+],
+[
+"Win a hot-dog eating contest",
+"Win a pie baking contest"
+]
+]
+},
+"travel": {
+"name": "Travel & Adventure",
+"emoji": "✈️",
+"desc": "Places, trips & wild experiences",
+"adult": false,
+"items": [
+[
+"Travel the world for a year for free",
+"Get $50,000 to spend however you want"
+],
+[
+"Visit every country but only for a day",
+"Live in one foreign country for 10 years"
+],
+[
+"Explore the Amazon rainforest",
+"Explore the Sahara desert"
+],
+[
+"Go on a safari",
+"Go on a cruise to Antarctica"
+],
+[
+"Travel only by train",
+"Travel only by boat"
+],
+[
+"Live in Tokyo for a year",
+"Live in Paris for a year"
+],
+[
+"Climb Mount Everest",
+"Dive to the Titanic"
+],
+[
+"Go on a road trip across Canada",
+"A road trip across Central America"
+],
+[
+"Visit the past for a week",
+"Visit the future for a week"
+],
+[
+"Sleep in an ice hotel",
+"Sleep in a treehouse hotel"
+],
+[
+"See the Northern Lights",
+"See a total solar eclipse"
+],
+[
+"Backpack with no plan",
+"Travel with a perfect itinerary"
+],
+[
+"Spend a month on a deserted island",
+"A month in a busy megacity"
+],
+[
+"Fly first class once",
+"Fly economy ten times"
+],
+[
+"Go skydiving",
+"Go bungee jumping"
+],
+[
+"Visit space for an hour",
+"Spend a month at the bottom of the ocean"
+],
+[
+"Live by the beach",
+"Live in the mountains"
+],
+[
+"Be a tour guide in your favorite city",
+"Be a travel blogger who never stays put"
+],
+[
+"Travel with your best friend",
+"Travel with your partner"
+],
+[
+"See every wonder of the world",
+"See every beach in the world"
+],
+[
+"Never have jet lag",
+"Never lose your luggage"
+],
+[
+"Explore underwater caves",
+"Explore volcanic caves"
+],
+[
+"Go on a hot air balloon over Cappadocia",
+"A gondola ride in Venice"
+],
+[
+"Hike the Inca Trail",
+"Hike the Appalachian Trail"
+],
+[
+"Visit a new country every year",
+"Visit your favorite place every year"
+],
+[
+"Live on a houseboat",
+"Live in a van"
+],
+[
+"Go surfing in Costa Rica",
+"Go skiing in the Alps"
+],
+[
+"Travel alone",
+"Travel with a big group"
+],
+[
+"Know every language of every place you visit",
+"Have a free local guide everywhere"
+],
+[
+"Stay in luxury hotels only",
+"Stay in hostels and meet people"
+],
+[
+"Spend a night in a haunted castle",
+"A night alone in a jungle camp"
+],
+[
+"Take a year-long sailing trip",
+"A year-long motorcycle trip"
+],
+[
+"Visit Iceland",
+"Visit New Zealand"
+],
+[
+"Swim with sharks",
+"Swim with dolphins"
+],
+[
+"Ride a camel across a desert",
+"Ride a horse across the plains"
+],
+[
+"Go to Carnival in Rio",
+"Go to Oktoberfest in Munich"
+],
+[
+"Never fly again",
+"Never take a road trip again"
+],
+[
+"See the pyramids of Egypt",
+"See the temples of Angkor Wat"
+],
+[
+"Live in a tiny village in Italy",
+"In a busy neighborhood in New York"
+],
+[
+"Get lost in a foreign city with no phone",
+"Get stuck at an airport for 24 hours"
+],
+[
+"Explore a rainforest at night",
+"Explore a coral reef at night"
+],
+[
+"Take a train across Russia",
+"Take a ferry around Greece"
+],
+[
+"Visit every national park in your country",
+"Visit every capital in Europe"
+],
+[
+"Go on a spontaneous trip leaving tomorrow",
+"A planned trip in six months"
+],
+[
+"Spend a week in a monastery",
+"A week on a party island"
+],
+[
+"Climb a volcano",
+"Kayak through a glacier lagoon"
+],
+[
+"Teleport anywhere once a year",
+"Fly free anywhere forever but economy"
+],
+[
+"See the cherry blossoms in Japan",
+"See the tulip fields in the Netherlands"
+],
+[
+"Live in a cold country",
+"Live in a hot country"
+],
+[
+"Explore abandoned places",
+"Explore ancient ruins"
+],
+[
+"Travel with no money for a month",
+"Travel with no phone for a month"
+],
+[
+"Ride the world's tallest rollercoaster",
+"Walk the world's highest glass bridge"
+],
+[
+"Go zip-lining over a jungle",
+"Go white-water rafting"
+],
+[
+"Wake up in a different country every day for a week",
+"Stay in one paradise all week"
+],
+[
+"Eat your way through Mexico",
+"Eat your way through Thailand"
+],
+[
+"See wild whales",
+"See wild gorillas"
+],
+[
+"Sleep under the stars in a desert",
+"Sleep in a glass igloo under the aurora"
+],
+[
+"Go on an archaeology dig",
+"Go on a storm-chasing trip"
+],
+[
+"Visit the world's best museum",
+"The world's best amusement park"
+],
+[
+"Live abroad and visit home once a year",
+"Live at home and travel once a year"
+]
+]
+},
+"money": {
+"name": "Money & Life",
+"emoji": "💰",
+"desc": "Careers, cash & big decisions",
+"adult": false,
+"items": [
+[
+"Have $5 million now",
+"Have $50,000 every year for life"
+],
+[
+"Work 4 days a week for less pay",
+"5 days a week for more pay"
+],
+[
+"Be your own boss and struggle",
+"Work for someone and be comfortable"
+],
+[
+"Have a dream job with a terrible boss",
+"A boring job with the best boss"
+],
+[
+"Retire at 40 with a modest life",
+"Retire at 65 rich"
+],
+[
+"Live in a big house far from everyone",
+"A small home close to everyone you love"
+],
+[
+"Pay no taxes ever",
+"Get free healthcare and education everywhere"
+],
+[
+"Win the lottery but tell no one",
+"Get a big raise and everyone knows"
+],
+[
+"Have a high-paying job you hate",
+"A low-paying job you love"
+],
+[
+"Never have to work again but have no purpose",
+"Work forever at something meaningful"
+],
+[
+"Buy a house",
+"Travel the world with the money instead"
+],
+[
+"Be famous and broke",
+"Be rich and unknown"
+],
+[
+"Get a free car every year",
+"Get free flights every year"
+],
+[
+"Have a job with lots of travel",
+"A job you can do from home"
+],
+[
+"Inherit a business",
+"Inherit a house"
+],
+[
+"Know exactly what your career will be at 18",
+"Figure it out slowly through your 30s"
+],
+[
+"Have a guaranteed job for life",
+"A risky career with huge upside"
+],
+[
+"Start a business with your partner",
+"Start one with your best friend"
+],
+[
+"Be rich in a city you don't like",
+"Be average in a city you love"
+],
+[
+"Get a $10,000 bonus",
+"Get 3 extra weeks of vacation"
+],
+[
+"Never pay rent again",
+"Never pay for groceries again"
+],
+[
+"Be great with money",
+"Be great with people"
+],
+[
+"Have one job for 30 years",
+"Change jobs every 2 years"
+],
+[
+"Spend money on experiences",
+"Spend money on things"
+],
+[
+"Have a big wedding",
+"Put the money toward a house"
+],
+[
+"Win $1 million and give half away",
+"Win $250,000 and keep it all"
+],
+[
+"Have a mortgage-free home",
+"Have a fully funded retirement"
+],
+[
+"Be the CEO of a small company",
+"A manager at a huge company"
+],
+[
+"Have a commute of 5 minutes",
+"Have a salary 20% higher with an hour commute"
+],
+[
+"Work nights and have days free",
+"Work days and have nights free"
+],
+[
+"Live with your parents and save a lot",
+"Live alone and save nothing"
+],
+[
+"Have a lifetime of free coffee",
+"A lifetime of free streaming"
+],
+[
+"Know the stock market for one day",
+"Know the lottery numbers for one draw"
+],
+[
+"Have a side hustle that's fun",
+"A side hustle that pays well"
+],
+[
+"Be able to quit your job tomorrow",
+"Get promoted tomorrow"
+],
+[
+"Live in luxury for one year",
+"Live comfortably forever"
+],
+[
+"Give your kids a great inheritance",
+"Spend it all on making memories with them"
+],
+[
+"Be a famous artist with little money",
+"A wealthy accountant"
+],
+[
+"Have work friends you love",
+"A paycheck you love"
+],
+[
+"Go back to school for a new career",
+"Keep growing in your current one"
+],
+[
+"Lose your savings",
+"Lose your job"
+],
+[
+"Never have debt",
+"Never have to budget"
+],
+[
+"Have a huge closet",
+"A huge kitchen"
+],
+[
+"Get paid to travel",
+"Get paid to sleep in"
+],
+[
+"Have a boss who's your best friend",
+"A boss who's a total genius"
+],
+[
+"Have unlimited vacation days",
+"A 30% raise"
+],
+[
+"Own a beach house",
+"Own a ski chalet"
+],
+[
+"Become rich by luck",
+"Become rich by hard work"
+],
+[
+"Live off the grid",
+"Live in a smart home"
+],
+[
+"Spend a year doing volunteer work",
+"Spend a year working for double pay"
+],
+[
+"Have everything you buy be half price",
+"Have everything you sell be double price"
+],
+[
+"Be the richest person in a poor town",
+"The poorest person in a rich town"
+],
+[
+"Make a living from a hobby",
+"Keep your hobby just for fun"
+],
+[
+"Have a gap year at 30",
+"A gap year at 50"
+],
+[
+"Retire by the sea",
+"Retire close to your grandkids"
+],
+[
+"Be financially secure but bored",
+"Financially unsure but excited"
+],
+[
+"Get one free month off every year",
+"Get paid double one month every year"
+],
+[
+"Have a mentor who's a billionaire",
+"A mentor who's the happiest person alive"
+],
+[
+"Never worry about money",
+"Never worry about your health"
+],
+[
+"Have a lot of money and little time",
+"A lot of time and little money"
+]
+]
+},
+"whatif": {
+"name": "What if…",
+"emoji": "🚀",
+"desc": "Sci-fi and absurd worlds",
+"adult": false,
+"items": [
+[
+"Live in a world where animals can talk",
+"A world where plants can walk"
+],
+[
+"Live in a world without electricity",
+"A world without the internet"
+],
+[
+"Have humans live to 200",
+"Have humans need only 2 hours of sleep"
+],
+[
+"Live in a world where everyone can read minds",
+"A world where no one can lie"
+],
+[
+"Have dinosaurs still be alive",
+"Have dragons be real"
+],
+[
+"Live on Mars",
+"Live on a space station"
+],
+[
+"Have a world with no money",
+"A world with no countries"
+],
+[
+"Wake up 100 years in the future",
+"Wake up 100 years in the past"
+],
+[
+"Live in a world where it's always night",
+"A world where it's always day"
+],
+[
+"Have the moon be twice as big",
+"Have Earth have two suns"
+],
+[
+"Live in a video game",
+"Live in a cartoon"
+],
+[
+"Have gravity be half as strong",
+"Have days be 48 hours long"
+],
+[
+"Live in a world where everyone looks the same",
+"A world where everyone sounds the same"
+],
+[
+"Be the last person on Earth",
+"Be one of a billion clones of yourself"
+],
+[
+"Discover aliens are friendly but boring",
+"Aliens are dangerous but fascinating"
+],
+[
+"Live in a world where music is illegal",
+"A world where colors are illegal"
+],
+[
+"Have time travel be possible but only forward",
+"Only backward"
+],
+[
+"Find out we live in a simulation",
+"Never find out"
+],
+[
+"Live in a world with magic but no technology",
+"Technology but no magic"
+],
+[
+"Have humans be able to photosynthesize",
+"Have humans be able to hibernate"
+],
+[
+"Be born as a dragon",
+"Be born as a mermaid"
+],
+[
+"Live in an underwater city",
+"A city in the clouds"
+],
+[
+"Have everyone speak one language",
+"Have everyone understand every language"
+],
+[
+"Have pets live as long as people",
+"Have people be able to choose their age"
+],
+[
+"Live in a world without cars",
+"A world without phones"
+],
+[
+"Have a robot do all your chores",
+"Have a robot go to work for you"
+],
+[
+"Live in the world of your favorite movie",
+"The world of your favorite book"
+],
+[
+"Have superheroes be real",
+"Have ghosts be real"
+],
+[
+"Live in a world where it rains every day",
+"A world where it never rains"
+],
+[
+"Have everyone get one superpower",
+"Have no one get any"
+],
+[
+"Have every animal be pocket-sized",
+"Have every animal be giant"
+],
+[
+"Live in a world with no sleep",
+"A world with no hunger"
+],
+[
+"Have the ocean be fresh water",
+"Have deserts become forests"
+],
+[
+"Live in a medieval kingdom",
+"A cyberpunk megacity"
+],
+[
+"Live in a world where you can change your face anytime",
+"Change your voice anytime"
+],
+[
+"Have humans be able to fly",
+"Have humans be able to breathe underwater"
+],
+[
+"Have the internet go down forever",
+"Have TV disappear forever"
+],
+[
+"Be able to visit parallel universes",
+"Be able to visit other planets"
+],
+[
+"Have a world with no winter",
+"A world with no summer"
+],
+[
+"Have teleporters everywhere",
+"Have flying cars everywhere"
+],
+[
+"Live in a world where everyone tells their age",
+"Where everyone shows their bank balance"
+],
+[
+"Live in a world where laughter is the currency",
+"Where kindness is the currency"
+],
+[
+"Have cats rule the world",
+"Have dogs rule the world"
+],
+[
+"Live in a society on the moon",
+"A society at the bottom of the sea"
+],
+[
+"Have a world where everyone has a twin",
+"A world where nobody has siblings"
+],
+[
+"Have memories be shareable like files",
+"Have dreams be watchable like movies"
+],
+[
+"Live in a world without mirrors",
+"A world without photos"
+],
+[
+"Have every day be your birthday",
+"Have every day be a holiday"
+],
+[
+"Have everyone glow when they're happy",
+"Have everyone change color when they lie"
+],
+[
+"Live in a world where you have one week of life every year",
+"Where you live forever but never leave your town"
+],
+[
+"Have plants that grow candy",
+"Have trees that grow pizza"
+],
+[
+"Have a world where shoes are illegal",
+"A world where hats are mandatory"
+],
+[
+"Have the Roman Empire never fall",
+"Have the printing press never be invented"
+],
+[
+"Be part of the first human colony on another planet",
+"Be part of the team that welcomes aliens to Earth"
+],
+[
+"Have weather controlled by vote",
+"Have the weather controlled by one random person each day"
+],
+[
+"Live in a world where everyone sings instead of talks",
+"Where everyone dances instead of walks"
+],
+[
+"Live in a world with one giant continent",
+"A world of tiny islands"
+],
+[
+"Have humans be able to shrink",
+"Have humans be able to stretch"
+],
+[
+"Have money grow on trees",
+"Have food fall from the sky"
+],
+[
+"Live in a world where nobody ages after 30",
+"Where everyone ages twice as fast but lives happier"
+]
+]
+},
+"couples": {
+"name": "Couples",
+"emoji": "💞",
+"desc": "For the two of you",
+"adult": false,
+"items": [
+[
+"Go on a surprise trip planned by your partner",
+"Plan the perfect surprise trip for your partner"
+],
+[
+"Have a cozy night in",
+"Have a fancy night out"
+],
+[
+"Relive your first date",
+"Fast-forward to see your life together in 10 years"
+],
+[
+"Get a handwritten love letter",
+"Get a surprise gift"
+],
+[
+"Cuddle on the couch with a movie",
+"Go for a long walk and talk"
+],
+[
+"Cook dinner together",
+"Order your favorite takeout"
+],
+[
+"Travel the world together with a backpack",
+"Live in a dream house and never travel"
+],
+[
+"Always know what your partner is thinking",
+"Always know what your partner is feeling"
+],
+[
+"Have a pet together",
+"Have a garden together"
+],
+[
+"Wake up with breakfast in bed",
+"Fall asleep with a back massage"
+],
+[
+"Get a matching tattoo",
+"Get matching outfits for a day"
+],
+[
+"Go to a concert together",
+"Go to a comedy show together"
+],
+[
+"Move to a new country together",
+"Stay close to family and friends"
+],
+[
+"Have a weekly date night",
+"Have a big trip once a year"
+],
+[
+"Never argue but never fully agree",
+"Argue sometimes but always make up stronger"
+],
+[
+"Slow dance in the kitchen",
+"Sing karaoke together in public"
+],
+[
+"Live by the beach",
+"Live in the mountains"
+],
+[
+"Get a love song written about you",
+"Get a painting of you two"
+],
+[
+"Spend a weekend with no phones",
+"Spend a weekend binge-watching a series"
+],
+[
+"Have your partner plan every date",
+"Plan every date yourself"
+],
+[
+"Have a big wedding",
+"Elope somewhere beautiful"
+],
+[
+"Always fall asleep together",
+"Always wake up together"
+],
+[
+"Go on a road trip with no plan",
+"Go on a vacation with a perfect itinerary"
+],
+[
+"Read each other's diaries from age 15",
+"Watch each other's most embarrassing videos"
+],
+[
+"Have your partner's memories for a day",
+"Have your partner's skills for a day"
+],
+[
+"Take a cooking class together",
+"Take a dance class together"
+],
+[
+"Be the big spoon forever",
+"Be the little spoon forever"
+],
+[
+"Receive compliments every day",
+"Receive a hug every hour"
+],
+[
+"Win a couples game show",
+"Win a couples dance competition"
+],
+[
+"Know your partner's every secret",
+"Have your partner know every one of yours"
+],
+[
+"Have date night every Friday",
+"A surprise date on random days"
+],
+[
+"Get a sweet good morning text every day",
+"A sweet goodnight text every day"
+],
+[
+"Go stargazing together",
+"Go to a sunrise breakfast together"
+],
+[
+"Write each other letters to open in 10 years",
+"Make a video together to watch in 10 years"
+],
+[
+"Have a signature couple dance",
+"A signature couple handshake"
+],
+[
+"Share one big dessert",
+"Each get your own"
+],
+[
+"Build a blanket fort and watch movies",
+"Have a picnic in the living room"
+],
+[
+"Take a road trip with only the music your partner picks",
+"With only the snacks your partner picks"
+],
+[
+"Learn your partner's native language",
+"Teach your partner yours"
+],
+[
+"Be surprised with flowers",
+"Be surprised with your favorite food"
+],
+[
+"Have your partner's sense of humor",
+"Have your partner's patience"
+],
+[
+"Recreate your first date",
+"Plan a completely new first-time experience"
+],
+[
+"Go on a double date with your best friends",
+"Go on a solo date just you two"
+],
+[
+"Spend a rainy day in bed together",
+"A sunny day outside together"
+],
+[
+"Have a partner who's a great cook",
+"A partner who's a great dancer"
+],
+[
+"Get a massage from your partner",
+"Give one while they tell you about their day"
+],
+[
+"Have a secret code word only you two know",
+"A secret signal across the room"
+],
+[
+"Take a couples photo shoot",
+"Make a scrapbook of your favorite moments"
+],
+[
+"Go to a theme park together",
+"Go to a spa together"
+],
+[
+"Have a song that's 'ours'",
+"Have a place that's 'ours'"
+],
+[
+"Laugh together every day",
+"Have one deep talk together every week"
+],
+[
+"Live together in a tiny cabin in the woods",
+"In a high-rise apartment downtown"
+],
+[
+"Grow old in your hometown",
+"Grow old somewhere neither of you has ever lived"
+],
+[
+"Do a 30-day challenge together",
+"Take a class together for a year"
+],
+[
+"Have pancakes made for you",
+"Make pancakes for your partner"
+],
+[
+"Know your partner's favorite memory",
+"Know your partner's biggest dream"
+],
+[
+"Win a trip around the world for two",
+"Win your dream home"
+],
+[
+"Go on a hot air balloon ride",
+"Go on a sunset sailboat ride"
+],
+[
+"Have a silly pet name",
+"Have a romantic pet name"
+],
+[
+"Watch a scary movie cuddled up",
+"Watch a romantic comedy cuddled up"
+],
+[
+"Spend a day doing only what your partner wants",
+"A day doing only what you want, together"
+],
+[
+"Have your partner sing to you",
+"Have your partner write you a poem"
+],
+[
+"Go camping together",
+"Stay in a fancy hotel together"
+],
+[
+"Start a garden together",
+"Start a small business together"
+],
+[
+"Have your partner remember every little detail you say",
+"Have them always plan the perfect surprise"
+],
+[
+"Make a bucket list together",
+"Cross one item off right now"
+],
+[
+"Have a lazy Sunday",
+"An adventurous Sunday"
+],
+[
+"Go to a cooking class for couples",
+"A painting and wine night for couples"
+],
+[
+"Have a partner who's an early bird",
+"A partner who's a night owl"
+],
+[
+"Fall in love all over again",
+"Never fall out of love"
+],
+[
+"Dance at a wedding together all night",
+"Dance at home together in pajamas"
+],
+[
+"Get matching rings",
+"Get matching bracelets"
+],
+[
+"Watch the sunset on a beach",
+"Watch the city lights from a rooftop"
+],
+[
+"Get a surprise weekend getaway",
+"A surprise party with all your friends"
+],
+[
+"Have breakfast together every day",
+"Dinner together every day"
+],
+[
+"Always share your phone passwords",
+"Always keep a little mystery"
+],
+[
+"Hold hands in public",
+"Steal kisses in public"
+],
+[
+"Plan a vacation together",
+"Be surprised with one"
+],
+[
+"Be the one who says 'I love you' first",
+"Be the one who hears it first"
+],
+[
+"Have a spontaneous partner",
+"A partner who's a great planner"
+],
+[
+"Share a playlist that you both add to",
+"Make each other playlists for every mood"
+],
+[
+"Spend the holidays with your family",
+"With your partner's family"
+],
+[
+"Have a date at an arcade",
+"A date at a museum"
+],
+[
+"Have your partner pick your outfit for a week",
+"Pick your partner's outfit for a week"
+],
+[
+"Be serenaded in public",
+"Be serenaded in private"
+],
+[
+"Get a love note in your pocket",
+"A love note on the mirror"
+],
+[
+"Learn to salsa together",
+"Learn to ice skate together"
+],
+[
+"Have a weekly 'no phones' night",
+"A weekly 'try something new' night"
+],
+[
+"Tell your partner one thing you love about them every day",
+"Hear one every day"
+],
+[
+"Have a cozy winter together",
+"A wild summer together"
+]
+]
+},
+"spicy": {
+"name": "Spicy 18+",
+"emoji": "🌶️",
+"desc": "Adults only",
+"adult": true,
+"items": [
+[
+"Have a steamy makeout in the rain",
+"Have one in a car at a lookout"
+],
+[
+"Be blindfolded",
+"Do the blindfolding"
+],
+[
+"Get a full-body massage that leads somewhere",
+"Give one"
+],
+[
+"Take a sexy shower together",
+"Take a long candlelit bath together"
+],
+[
+"Be teased slowly for an hour",
+"Get straight to it"
+],
+[
+"Get a lap dance",
+"Give a lap dance"
+],
+[
+"Sext all day before seeing each other",
+"Have zero contact until the moment you meet"
+],
+[
+"Try a new position every week",
+"Perfect your favorite one"
+],
+[
+"Have your partner whisper exactly what they want",
+"Have them show you without a word"
+],
+[
+"Morning sex",
+"Late-night sex"
+],
+[
+"Wear something sexy under regular clothes on a date",
+"Have your partner wear it"
+],
+[
+"Role-play strangers meeting at a bar",
+"Role-play a fantasy of your partner's choosing"
+],
+[
+"Be in control all night",
+"Give up control all night"
+],
+[
+"Try an edible body paint",
+"Try a massage oil with warming effect"
+],
+[
+"Have a quickie somewhere a little risky",
+"Take hours somewhere completely private"
+],
+[
+"Kisses only on the neck for 5 minutes",
+"Kisses everywhere except the lips for 5 minutes"
+],
+[
+"Get a naughty voice note in the middle of the day",
+"Get a spicy photo in the middle of the day"
+],
+[
+"Stay at a hotel just for the night",
+"Turn your own bedroom into a hotel suite"
+],
+[
+"Play strip poker",
+"Play strip trivia"
+],
+[
+"Share your wildest fantasy",
+"Hear your partner's wildest fantasy"
+],
+[
+"Use ice cubes",
+"Use a feather"
+],
+[
+"Make noise freely",
+"Have to stay completely quiet"
+],
+[
+"Be tied up with a silk scarf",
+"Do the tying"
+],
+[
+"Dance naked together in the living room",
+"Cook dinner together in just aprons"
+],
+[
+"Do it with the lights on",
+"Do it by candlelight"
+],
+[
+"Have your partner pick your outfit for a night",
+"Pick your partner's outfit for a night"
+],
+[
+"Try a new toy together",
+"Take turns choosing what the other does"
+],
+[
+"Have a full weekend in bed",
+"Have spontaneous moments all week"
+],
+[
+"Be kissed from head to toe",
+"Kiss your partner from head to toe"
+],
+[
+"Watch something steamy together",
+"Read something steamy out loud to each other"
+],
+[
+"Be woken up with kisses",
+"Be put to sleep with kisses"
+],
+[
+"Have your partner wear nothing but a smile",
+"Nothing but your shirt"
+],
+[
+"Have a steamy night in a cabin",
+"A steamy night in a city hotel"
+],
+[
+"Get a slow striptease",
+"Give a slow striptease"
+],
+[
+"Be teased in public with whispers",
+"Be teased at home with touches"
+],
+[
+"Play a game where the loser removes clothing",
+"A game where the winner gives orders"
+],
+[
+"Get a sensual massage with oil",
+"A sensual bath with candles"
+],
+[
+"Have sex in every room of the house",
+"Try every position in one room"
+],
+[
+"Make out like teenagers in a car",
+"Make out like strangers at a bar"
+],
+[
+"Have your partner take charge tonight",
+"Take charge yourself tonight"
+],
+[
+"Get a love bite somewhere hidden",
+"Give one somewhere hidden"
+],
+[
+"Watch your partner undress",
+"Have your partner watch you undress"
+],
+[
+"Try a new toy",
+"Try a new fantasy"
+],
+[
+"Spend a whole day naked together",
+"A whole night with no sleep"
+],
+[
+"Have sex outdoors (privately)",
+"Have sex in front of a mirror"
+],
+[
+"Dirty talk all night",
+"Stay completely silent all night"
+],
+[
+"Receive a spicy photo",
+"Receive a spicy voice message"
+],
+[
+"Be pinned against the wall",
+"Pin your partner against the wall"
+],
+[
+"Take a sexy shower",
+"Have a sexy moment in the kitchen"
+],
+[
+"Kiss for 10 minutes without going further",
+"Skip straight to the good part"
+],
+[
+"Have your partner use only their hands",
+"Only their mouth"
+],
+[
+"Wear lingerie or boxer-briefs all evening",
+"Wear nothing under your clothes all evening"
+],
+[
+"Have slow, romantic sex",
+"Rough, passionate sex"
+],
+[
+"Be tickled with a feather",
+"Be teased with ice"
+],
+[
+"Role-play a doctor and patient",
+"A boss and assistant"
+],
+[
+"Have the lights completely off",
+"Have them fully on"
+],
+[
+"Have a long make-out session in the rain",
+"In a hot tub"
+],
+[
+"Hear your partner's fantasies",
+"Tell your partner your fantasies"
+],
+[
+"Use a blindfold",
+"Use handcuffs (fluffy ones)"
+],
+[
+"Get kissed on your neck",
+"Get kissed on your inner thighs"
+],
+[
+"Spend a night in a fancy hotel suite",
+"A night in a tent under the stars"
+],
+[
+"Have morning quickies every day",
+"One epic night a week"
+],
+[
+"Have your partner whisper dirty things in public",
+"Text them to you in a meeting"
+],
+[
+"Get a lap dance to your favorite song",
+"Give one to theirs"
+],
+[
+"Watch an adult movie together",
+"Make your own (just for you two)"
+],
+[
+"Be the big spoon tonight",
+"The little spoon with wandering hands"
+],
+[
+"Make love on a beach",
+"Make love on a rooftop"
+],
+[
+"Get undressed by your partner slowly",
+"Get your clothes ripped off"
+],
+[
+"Have a full body kiss marathon",
+"A full body massage marathon"
+],
+[
+"Sleep naked every night",
+"Wear something sexy to bed every night"
+],
+[
+"Have your partner moan your name",
+"Have them whisper it"
+],
+[
+"Try tantric sex",
+"Try a sex marathon"
+],
+[
+"Have a sex playlist",
+"Have total silence"
+],
+[
+"Get a sexy surprise when you come home",
+"Plan a sexy surprise for your partner"
+],
+[
+"Play naughty truth or dare",
+"Play strip Would You Rather"
+],
+[
+"Be dominated gently",
+"Be dominated playfully"
+],
+[
+"Have a kinky weekend away",
+"A kinky staycation"
+],
+[
+"Kiss in an elevator",
+"Kiss in a dark movie theater"
+],
+[
+"Have chocolate sauce involved",
+"Have whipped cream involved"
+],
+[
+"Get spanked playfully",
+"Spank playfully"
+],
+[
+"Use a massage candle",
+"Use body paint"
+],
+[
+"Have sex before a date",
+"After a date"
+],
+[
+"Be seduced with a dance",
+"Be seduced with words"
+],
+[
+"Try a new position tonight",
+"Perfect an old favorite tonight"
+],
+[
+"Have your partner wear a costume",
+"Wear one yourself"
+],
+[
+"Hear your partner describe what they'll do to you later",
+"Have them show you right now"
+],
+[
+"Be teased until you beg",
+"Make your partner beg"
+],
+[
+"Have a sexy photoshoot just for you two",
+"A sexy video call while apart"
+],
+[
+"Make out against a car",
+"Make out on a kitchen counter"
+],
+[
+"Have a night of 'yes' to everything (within limits)",
+"A night where you pick everything"
+]
+]
+}
 }

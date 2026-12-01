@@ -16,11 +16,13 @@ const CATS = {
 };
 const WHEEL = ['science','history','geography','art','screen','music','sports','general'];
 const LETTERS = ['A','B','C','D','E','F'];
-const TOD_ORDER = ['chill','funny','couples','flirty','adult'];
-const TOD_COLORS = {chill:'#7fd1a8', funny:'#f4c95a', couples:'#ff6f91', flirty:'#e070c4', adult:'#ff4f6e'};
-const WYR_COLORS = {tricky:'#5fc0cc', funny:'#f4c95a', deep:'#a585ff', gross:'#9bd66a', powers:'#f2a64a', couples:'#ff6f91', spicy:'#ff4f6e'};
+const TOD_ORDER = ['chill','funny','deep','couples','flirty','drinking','adult','kinky'];
+const TOD_HEAT = {chill:0, funny:0, deep:1, couples:1, flirty:2, drinking:2, adult:4, kinky:4};
+const TOD_COLORS = {chill:'#7fd1a8', funny:'#f4c95a', deep:'#a585ff', couples:'#ff6f91', flirty:'#e070c4', drinking:'#f2a64a', adult:'#ff4f6e', kinky:'#d23c6e'};
+const WYR_COLORS = {tricky:'#5fc0cc', funny:'#f4c95a', deep:'#a585ff', gross:'#9bd66a', powers:'#f2a64a', food:'#ff8a5c', travel:'#5fc0cc', money:'#f4c95a', whatif:'#a585ff', couples:'#ff6f91', spicy:'#ff4f6e'};
 const SKIP_PENALTIES = ['Do 10 squats.','Let the other player pick your next dare.','Speak in an accent for 2 rounds.','Do your best animal impression.','Hold a plank for 20 seconds.','Sing one line of any song.'];
 const SKIP_PENALTIES_ADULT = ['Remove one item of clothing.','Give the other player a kiss of their choosing.','Your next turn must be a dare.'];
+const SKIP_PENALTIES_DRINK = ['Take two sips.','Finish your sip and pour the other player a drink.','Take a sip and answer a truth anyway.'];
 const GOOD_LINES = ['Nailed it!','Big brain!','Yes, yes, yes!','Look at you!','Correct!'];
 const BAD_LINES = ['Nope!','Ouch…','So close…','Not quite!'];
 
@@ -45,7 +47,10 @@ const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: 
 function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1900); }
 function buzz(p){ if(settings.vibrate && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){} }
-function setHeat(n){ document.body.dataset.heat = String(n||0); }
+function setHeat(n){
+  document.body.dataset.heat = String(n||0);
+  const m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', n>=4 ? '#170812' : '#1a0e1f');
+}
 
 // soft, warm sound effects (sine + gentle envelopes)
 let audioCtx;
@@ -106,7 +111,7 @@ function topBar(title, back){
 }
 let backHandler = null;
 function render(html, onBack){
-  stopTimer();
+  stopTimer(); const rb = $('result-bar'); if(rb) rb.remove();
   $app.innerHTML = `<div class="screen enter">${html}</div>`; backHandler = onBack || null;
   window.scrollTo(0,0);
 }
@@ -172,7 +177,7 @@ function home(){
     <div class="logo"><div class="deco">${icon('candle','','#f4bf5a')}${icon('sparkle','','#ec5f86')}${icon('candle','','#f4bf5a')}</div>
       <h1>Mind Games</h1><div class="tag">game night for two</div></div>
     <div class="stagger">
-      <button class="mode-card m-trivia press" id="go-trivia"><span class="badge">${icon('trivia')}</span><div><h3>Trivia</h3><p>48,000+ questions · spin the wheel or pick a topic</p></div></button>
+      <button class="mode-card m-trivia press" id="go-trivia"><span class="badge">${icon('trivia')}</span><div><h3>Trivia</h3><p>40,000+ questions · spin the wheel or pick a topic</p></div></button>
       <button class="mode-card m-wyr press" id="go-wyr"><span class="badge">${icon('wyr')}</span><div><h3>Would You Rather</h3><p>Tricky, funny, deep, gross &amp; more</p></div></button>
       <button class="mode-card m-tod press" id="go-tod"><span class="badge">${icon('tod')}</span><div><h3>Truth or Dare</h3><p>From chill to ${settings.adult?'red hot':'spicy (18+ in settings)'}</p></div></button>
     </div>
@@ -228,15 +233,15 @@ function startTrivia(){
 function playersBar(){
   if(!G) return '';
   return `<div class="players">${G.players.map((p,i)=>{
-    let inner = '';
+    let right = '', inner = '';
     if(G.mode==='classic'){
+      if(G.players.length===1) right = lives(p.lives,3);
       inner = `<div class="crowns">${WHEEL.map(c=>`<span class="crown ${p.crowns.includes(c)?'got':''} ${G.newCrown===c&&i===G.turn?'new':''}" style="--c:${CATS[c].c}">${icon(CATS[c].ic,'',CATS[c].c)}</span>`).join('')}</div>
         <div class="meter">${[0,1,2].map(k=>`<i class="${k<p.meter?'on':''}"></i>`).join('')}</div>`;
-      if(G.players.length===1) inner += lives(p.lives,3);
     } else if(G.mode==='survival'){
-      inner = `<div class="sc">${p.score}</div>${G.players.length>1?lives(Math.max(0,p.lives),3):''}`;
-    } else inner = `<div class="sc">${p.score}<span class="muted" style="font-size:14px;font-family:var(--body)"> / ${p.asked}</span></div>`;
-    return `<div class="pcard ${G.players.length>1 && i===G.turn?'turn':''}"><div class="nm">${esc(p.name)}</div>${inner}</div>`;
+      right = `<span class="sc">${p.score}</span>`; if(G.players.length>1) inner = `<div style="margin-top:3px">${lives(Math.max(0,p.lives),3)}</div>`;
+    } else right = `<span class="sc">${p.score}<span class="muted" style="font-size:13px;font-family:var(--body)"> / ${p.asked}</span></span>`;
+    return `<div class="pcard ${G.players.length>1 && i===G.turn?'turn':''}"><div class="head"><span class="nm">${esc(p.name)}</span>${right}</div>${inner}</div>`;
   }).join('')}</div>`;
 }
 
@@ -250,7 +255,7 @@ function wheelSVG(){
     const x0=100+r*Math.cos(a0), y0=100+r*Math.sin(a0), x1=100+r*Math.cos(a1), y1=100+r*Math.sin(a1);
     paths += `<path d="M100,100 L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${CATS[c].c}"/>`;
     const am=(i*seg-90)*Math.PI/180, tx=100+66*Math.cos(am), ty=100+66*Math.sin(am), ic=ICONS[CATS[c].ic];
-    icons += `<svg class="seg-ic" x="${(tx-14).toFixed(2)}" y="${(ty-14).toFixed(2)}" width="28" height="28" viewBox="0 0 24 24" overflow="visible"><g transform="rotate(${i*seg} 12 12)">${ic.f?`<g fill="#fff" opacity=".55">${ic.f}</g>`:''}<g class="ic-s" filter="url(#sketch)">${ic.s}</g></g></svg>`;
+    icons += `<svg class="seg-ic" x="${(tx-14).toFixed(2)}" y="${(ty-14).toFixed(2)}" width="28" height="28" viewBox="0 0 24 24" overflow="visible"><g transform="rotate(${i*seg} 12 12)">${ic.f?`<g fill="#fff" opacity=".55">${ic.f}</g>`:''}<g class="ic-s">${ic.s}</g></g></svg>`;
   });
   const lines = WHEEL.map((_,i)=>{ const a=(i*seg-90-seg/2)*Math.PI/180; return `<line x1="100" y1="100" x2="${(100+r*Math.cos(a)).toFixed(2)}" y2="${(100+r*Math.sin(a)).toFixed(2)}" stroke="#2a1230" stroke-width="2.5"/>`; }).join('');
   return `<svg class="wheel" id="wheel" viewBox="0 0 200 200" style="transform:rotate(${wheelAngle}deg)">
@@ -313,24 +318,24 @@ async function askQuestion(cat, opts){
     ${settings.timer?'<div class="fuse"><i></i><b></b></div>':''}
     <div class="qcard ${opts.crown?'crownq':''}">${opts.crown?`<span class="corner">${icon('crown','dark','#f4bf5a')}</span>`:''}${esc(q.q)}</div>
     <div class="answers">${q.options.map((o,i)=>`<button class="ans" data-i="${i}"><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
-    <div class="feedback" id="fb"></div>
-    <div id="after"></div>
   `, confirmLeave(home));
   let done = false;
   const finish = (chosen) => {
     if(done) return; done = true; stopTimer();
     const right = chosen === q.answer, btns = document.querySelectorAll('.ans');
     btns.forEach((b,i)=>{ b.disabled=true; b.style.animationDelay='0s'; if(i===q.answer) b.classList.add('right'); else if(i===chosen) b.classList.add('wrong'); else b.classList.add('dim'); });
-    const fb = $('fb');
-    fb.textContent = right ? pick(GOOD_LINES) : (chosen===-1 ? "Time's up!" : pick(BAD_LINES));
-    fb.className = 'feedback show ' + (right?'good':'bad');
+    const line = right ? pick(GOOD_LINES) : (chosen===-1 ? "Time's up!" : pick(BAD_LINES));
     beep(right?'good':'bad'); buzz(right?30:[60,40,60]);
     if(right) burst(btns[q.answer], ['#f4bf5a','#ffd27a','#5fd39a','#fff4ea'], 18);
     stats.answered++; if(right) stats.correct++;
     const pc = stats.perCat[cat] = stats.perCat[cat] || {a:0,c:0}; pc.a++; if(right) pc.c++;
     G.streak = right ? G.streak+1 : 0; stats.bestStreak = Math.max(stats.bestStreak, G.streak); saveStats();
     const wonCrown = applyResult(cat, right, opts);
-    $('after').innerHTML = `<button class="big-btn alt" id="next">Next ${icon('back','','#fff')}</button><button class="report" id="report">${icon('flag','','#c4a5b8')} Report a bad question</button>`;
+    const bar = document.createElement('div'); bar.id='result-bar'; bar.className='result-bar '+(right?'good':'bad');
+    bar.innerHTML = `<div class="rb"><div class="rb-top"><div><div class="feedback show ${right?'good':'bad'}">${line}</div>${right?'':`<div class="answer-line">Answer: <b>${esc(q.options[q.answer])}</b></div>`}</div>
+      <button class="report" id="report">${icon('flag','','#c4a5b8')} Report</button></div>
+      <button class="big-btn alt" id="next">Next ${icon('back','','#fff')}</button></div>`;
+    document.body.appendChild(bar); document.querySelector('.screen').classList.add('has-bar');
     $('next').querySelector('.ic').style.transform = 'scaleX(-1)';
     $('next').onclick = afterAnswer;
     $('report').onclick = () => { flagged.add(q.id); store.set('flagged',[...flagged]); toast("Thanks! You won't see that one again."); $('report').remove(); };
@@ -494,7 +499,8 @@ async function todSetup(){
     <div class="section-title">Players</div><div class="plist" id="plist"></div>
     <div class="section-title">Categories</div>
     <div class="chips" id="cats">${TOD_ORDER.map(k=>{ const c=data[k], locked=c.adult&&!settings.adult, col=TOD_COLORS[k]; return `<button class="chip ${dset.cats.includes(k)&&!locked?'on':''} ${locked?'locked':''}" style="--c:${col}" data-v="${k}" data-locked="${locked}">${icon(locked?'lock':ICON_FOR.tod[k],'',col)} ${c.name}</button>`; }).join('')}</div>
-    ${settings.adult?'':`<p class="muted" style="font-size:13px;font-weight:700;margin:10px 4px 0;display:flex;gap:6px;align-items:center">${icon('lock','sm','#c4a5b8')} Flirty and 18+ unlock in Settings</p>`}
+    ${settings.adult?'':`<p class="muted" style="font-size:13px;font-weight:700;margin:10px 4px 0;display:flex;gap:6px;align-items:center">${icon('lock','sm','#c4a5b8')} Flirty, Drinking, 18+ and Kinky unlock in Settings</p>`}
+    <div id="tod-notes"></div>
     <div class="set-row" style="border:0;margin-top:6px"><div class="lbl">${icon('thermo','','#ff6f91')}<div><b>Heat up gradually</b><small>Start mild, get spicier each round</small></div></div><button class="switch ${dset.gradual?'on':''}" id="grad" aria-label="Heat up gradually"></button></div>
     <button class="big-btn" id="start">${icon('flame')} Play</button>
   `);
@@ -502,10 +508,17 @@ async function todSetup(){
   const pl = $('plist');
   pl.oninput = e => { if(e.target.dataset.i!=null) dset.players[+e.target.dataset.i] = e.target.value; };
   pl.onclick = e => { const b=e.target.closest('[data-rm]'); if(b){ dset.players.splice(+b.dataset.rm,1); drawPlayers(); } };
+  const notes = () => {
+    const n=[]; const on = k => dset.cats.includes(k) && settings.adult;
+    if(on('kinky')) n.push(`${icon('shield','sm','#ff6f91')} Kinky: agree on a safeword and your limits before you start. "Stop" always means stop.`);
+    if(on('drinking')) n.push(`${icon('glass','sm','#f2a64a')} Drinking: sips, not chugs. Water counts, and know your limits.`);
+    $('tod-notes').innerHTML = n.map(x=>`<p class="muted" style="font-size:13px;font-weight:700;margin:10px 4px 0;display:flex;gap:6px;align-items:flex-start;line-height:1.4">${x}</p>`).join('');
+  };
+  notes();
   $('cats').onclick = e => {
     const b=e.target.closest('.chip'); if(!b) return;
     if(b.dataset.locked==='true') return toast('Turn on 18+ content in Settings');
-    beep('tap'); const k=b.dataset.v; dset.cats = dset.cats.includes(k) ? dset.cats.filter(x=>x!==k) : [...dset.cats,k]; b.classList.toggle('on');
+    beep('tap'); const k=b.dataset.v; dset.cats = dset.cats.includes(k) ? dset.cats.filter(x=>x!==k) : [...dset.cats,k]; b.classList.toggle('on'); notes();
   };
   $('grad').onclick = e => { dset.gradual=!dset.gradual; e.currentTarget.classList.toggle('on', dset.gradual); beep('tap'); };
   $('start').onclick = () => {
@@ -534,7 +547,7 @@ function todDraw(kind){
 }
 function roomHeat(){ // ambient warmth follows the spiciest category in play (or current level when heating up)
   const top = dset.gradual ? T.cats[todLevel()] : T.cats[T.cats.length-1];
-  return Math.max(0, TOD_ORDER.indexOf(top) - 0);
+  return TOD_HEAT[top] || 0;
 }
 function todTurn(){
   const name = dset.players[T.turn];
@@ -556,8 +569,8 @@ function todShow(card){
   const name = dset.players[T.turn];
   const others = dset.players.filter((_,i)=>i!==T.turn);
   const asker = others.length===1 ? others[0] : pick(others);
-  const meta = T.data[card.cat], hot = card.cat==='adult' || card.cat==='flirty';
-  setHeat(TOD_ORDER.indexOf(card.cat));
+  const meta = T.data[card.cat], hot = ['adult','flirty','kinky'].includes(card.cat);
+  setHeat(TOD_HEAT[card.cat] || 0);
   beep('flip'); buzz(20);
   render(`${topBar('Truth or Dare', true)}
     <div class="turn-name" style="font-size:30px">${esc(name)}</div>
@@ -576,7 +589,7 @@ function todShow(card){
   $('done').onclick = () => { burst($('done'), ['#f4bf5a','#ec5f86','#fff4ea'], 14); setTimeout(next, 260); };
   $('swap').onclick = () => todShow(todDraw(card.kind));
   $('skip').onclick = () => {
-    const pen = pick(T.adultOn ? SKIP_PENALTIES.concat(SKIP_PENALTIES_ADULT) : SKIP_PENALTIES);
+    const pen = card.cat==='drinking' ? pick(SKIP_PENALTIES_DRINK) : pick(T.adultOn ? SKIP_PENALTIES.concat(SKIP_PENALTIES_ADULT) : SKIP_PENALTIES);
     askDialog('Chicken!', `Penalty: ${pen}`, 'Done', next, true, 'feather');
   };
 }
@@ -603,7 +616,7 @@ function openSettings(){
     <div class="seg" id="s-timer">${[[0,'Off'],[15,'15s'],[20,'20s'],[30,'30s']].map(([v,l])=>`<button data-v="${v}" class="${settings.timer==v?'on':''}">${l}</button>`).join('')}</div>
     <div class="set-row"><div class="lbl">${icon('speaker','','#f4bf5a')}<b>Sound</b></div>${sw('sound')}</div>
     <div class="set-row"><div class="lbl">${icon('vibrate','','#c08bff')}<b>Vibration</b></div>${sw('vibrate')}</div>
-    <div class="set-row"><div class="lbl">${icon('flame','','#ff4f6e')}<div><b>18+ content</b><small>Unlocks Flirty &amp; 18+ Truth or Dare and the Spicy Would You Rather pack</small></div></div>${sw('adult')}</div>
+    <div class="set-row"><div class="lbl">${icon('flame','','#ff4f6e')}<div><b>18+ content</b><small>Unlocks Flirty, Drinking, 18+ and Kinky Truth or Dare and the Spicy Would You Rather pack</small></div></div>${sw('adult')}</div>
     <div class="set-row"><div class="lbl">${icon('reset','','#c4a5b8')}<div><b>Reset trivia progress</b><small>Stats, seen &amp; reported questions</small></div></div><button class="chip" id="s-reset">Reset</button></div>
     <button class="big-btn alt" id="s-close">Save</button>
     <p class="credits">Trivia questions from <a href="https://github.com/uberspot/OpenTriviaQA" target="_blank" rel="noopener">OpenTriviaQA</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cleaned and recategorized). Some questions are a few years old — use the flag to hide bad ones. Would You Rather and Truth or Dare content written for this app.</p>
@@ -629,8 +642,72 @@ function openSettings(){
   };
 }
 
+// ---------- updates (same flow as JuasDex) ----------
+// When you publish something new: bump VERSION in sw.js and change v + items here.
+const CHANGES = {
+  v: '2026-12-01',
+  items: [
+    'Half the trivia bank is fact-checked: about 5,700 ambiguous, outdated or wrong questions removed and 800 fixed. The other half is coming next update.',
+    'Hundreds of new Would You Rather questions, plus Food & Drink, Travel, Money & Life and What if… packs.',
+    'Way more Truth or Dare, plus Deep talk, Kinky 18+ and Drinking categories.',
+    'After answering, Next pops up at the bottom — no more scrolling.',
+    'Smoother icons, a round app icon, and the status bar now matches the app.',
+  ],
+};
+function updCard(html){
+  const old = $('upd'); if(old) old.remove();
+  const d = document.createElement('div'); d.id='upd'; d.className='upd'; d.setAttribute('role','dialog'); d.innerHTML = html;
+  document.body.appendChild(d); return d;
+}
+function closeUpd(after){ const d=$('upd'); if(!d) return after&&after(); d.classList.add('out'); setTimeout(()=>{ d.remove(); after&&after(); }, 240); }
+function showUpdate(worker){
+  const d = updCard(`<span class="upd-ic">${icon('reset')}</span><strong>New version ready!</strong><p>Update to get the latest. Your stats and settings stay put.</p>
+    <div class="acts"><button id="upd-later">Later</button><button class="go" id="upd-go">Update</button></div>`);
+  $('upd-later').onclick = () => closeUpd();
+  $('upd-go').onclick = () => {
+    const b=$('upd-go'); b.disabled=true; b.textContent='Updating…';
+    try{ sessionStorage.setItem('mg:updating','1'); sessionStorage.setItem('mg:justUpdated','1'); }catch(e){}
+    worker.postMessage({type:'SKIP_WAITING'});
+    setTimeout(()=>location.reload(), 4000); // in case the browser doesn't announce the switch
+  };
+}
+const DATA_VERSION = 'trivia-2026-12-01a';
+if(store.get('dataVersion','') !== DATA_VERSION){
+  try{ Object.keys(localStorage).filter(k=>k.startsWith('mg_deck_')).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+  store.set('flagged', []); flagged = new Set(); store.set('dataVersion', DATA_VERSION);
+}
+function maybeShowNews(){
+  let just=null; try{ just = sessionStorage.getItem('mg:justUpdated'); sessionStorage.removeItem('mg:justUpdated'); }catch(e){}
+  const seen = store.get('seenVersion','');
+  store.set('seenVersion', CHANGES.v);
+  if(seen === CHANGES.v || !(just || seen)) return;
+  updCard(`<span class="upd-ic news">${icon('sparkle')}</span><strong>You're up to date</strong><p>Here's what's new:</p>
+    <ul>${CHANGES.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="acts"><button class="go" id="upd-ok">Pura vida!</button></div>`);
+  $('upd-ok').onclick = () => closeUpd();
+}
+if('serviceWorker' in navigator && location.protocol==='https:'){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      const announce = w => { if(w && navigator.serviceWorker.controller) showUpdate(w); };
+      announce(reg.waiting);
+      reg.addEventListener('updatefound', () => { const w = reg.installing; w && w.addEventListener('statechange', () => { if(w.state==='installed') announce(w); }); });
+      const check = () => reg.update().catch(()=>{});
+      document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') check(); });
+      setInterval(check, 30*60*1000);
+    }).catch(()=>{});
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      let flag=null; try{ flag = sessionStorage.getItem('mg:updating'); }catch(e){}
+      if(reloaded || !flag) return; reloaded = true;
+      try{ sessionStorage.removeItem('mg:updating'); }catch(e){}
+      location.reload();
+    });
+  });
+}
+
 // ---------- boot ----------
-if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 const _home = home; home = function(){ G=null; W=null; T=null; _home(); };
 home();
+maybeShowNews();
 prefetchAll();
