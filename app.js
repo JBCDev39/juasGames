@@ -1,23 +1,28 @@
-/* Mind Games — Trivia · Would You Rather · Truth or Dare */
+/* Mind Games — Trivia · Would You Rather · Truth or Dare
+   Theme: Cozy party night. Icons come from icons.js (icon(name, cls, color)). */
 'use strict';
 
 // ---------- constants ----------
 const CATS = {
-  science:   {name:'Science',        em:'🔬', c:'#2ed47a'},
-  history:   {name:'History',        em:'📜', c:'#ffb02e'},
-  geography: {name:'Geography',      em:'🌍', c:'#3db7ff'},
-  art:       {name:'Art & Literature',em:'🎨', c:'#ff4d6d'},
-  screen:    {name:'Movies & TV',    em:'🎬', c:'#a35cff'},
-  music:     {name:'Music',          em:'🎵', c:'#ff5ca8'},
-  sports:    {name:'Sports & Hobbies',em:'⚽', c:'#ff7a2e'},
-  general:   {name:'General',        em:'💡', c:'#1fc8c0'},
-  brain:     {name:'Brain Teasers',  em:'🧩', c:'#8a93a6'},
+  science:   {name:'Science',          ic:'science',   c:'#7fd1a8'},
+  history:   {name:'History',          ic:'history',   c:'#f2a64a'},
+  geography: {name:'Geography',        ic:'geography', c:'#5fc0cc'},
+  art:       {name:'Art & Literature', ic:'art',       c:'#ff6f91'},
+  screen:    {name:'Movies & TV',      ic:'screen',    c:'#a585ff'},
+  music:     {name:'Music',            ic:'music',     c:'#e070c4'},
+  sports:    {name:'Sports & Hobbies', ic:'sports',    c:'#ff8a5c'},
+  general:   {name:'General',          ic:'general',   c:'#f4c95a'},
+  brain:     {name:'Brain Teasers',    ic:'brain',     c:'#b4a6d6'},
 };
 const WHEEL = ['science','history','geography','art','screen','music','sports','general'];
 const LETTERS = ['A','B','C','D','E','F'];
 const TOD_ORDER = ['chill','funny','couples','flirty','adult'];
+const TOD_COLORS = {chill:'#7fd1a8', funny:'#f4c95a', couples:'#ff6f91', flirty:'#e070c4', adult:'#ff4f6e'};
+const WYR_COLORS = {tricky:'#5fc0cc', funny:'#f4c95a', deep:'#a585ff', gross:'#9bd66a', powers:'#f2a64a', couples:'#ff6f91', spicy:'#ff4f6e'};
 const SKIP_PENALTIES = ['Do 10 squats.','Let the other player pick your next dare.','Speak in an accent for 2 rounds.','Do your best animal impression.','Hold a plank for 20 seconds.','Sing one line of any song.'];
 const SKIP_PENALTIES_ADULT = ['Remove one item of clothing.','Give the other player a kiss of their choosing.','Your next turn must be a dare.'];
+const GOOD_LINES = ['Nailed it!','Big brain!','Yes, yes, yes!','Look at you!','Correct!'];
+const BAD_LINES = ['Nope!','Ouch…','So close…','Not quite!'];
 
 // ---------- storage ----------
 const store = {
@@ -32,35 +37,77 @@ let flagged = new Set(store.get('flagged', []));
 
 // ---------- helpers ----------
 const $app = document.getElementById('app');
+const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random()*a.length)];
+const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1800); }
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1900); }
 function buzz(p){ if(settings.vibrate && navigator.vibrate) try{ navigator.vibrate(p); }catch(e){} }
+function setHeat(n){ document.body.dataset.heat = String(n||0); }
+
+// soft, warm sound effects (sine + gentle envelopes)
 let audioCtx;
 function beep(type){
   if(!settings.sound) return;
   try{
     audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
-    const notes = {good:[660,880], bad:[220,160], tick:[520], spin:[400], win:[523,659,784,1046]}[type] || [440];
-    notes.forEach((f,i)=>{
+    const N = {good:[[659,0],[988,.09]], bad:[[311,0],[233,.12]], tick:[[880,0]], tap:[[520,0]], flip:[[392,0],[523,.06]], win:[[523,0],[659,.12],[784,.24],[1047,.36]], crown:[[784,0],[988,.1],[1175,.2],[1568,.32]]}[type] || [[440,0]];
+    N.forEach(([f,d])=>{
       const o=audioCtx.createOscillator(), g=audioCtx.createGain();
-      o.type = type==='bad' ? 'sawtooth' : 'triangle'; o.frequency.value=f;
-      const t0 = audioCtx.currentTime + i*0.11;
-      g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(0.18,t0+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+0.18);
-      o.connect(g).connect(audioCtx.destination); o.start(t0); o.stop(t0+0.2);
+      o.type = type==='bad' ? 'triangle' : 'sine'; o.frequency.value=f;
+      const t0 = audioCtx.currentTime + d, len = type==='tick'||type==='tap' ? .07 : .28;
+      g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(type==='tick'?0.06:0.16,t0+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t0+len);
+      o.connect(g).connect(audioCtx.destination); o.start(t0); o.stop(t0+len+.05);
     });
   }catch(e){}
 }
+
+// ---------- particles ----------
+function spawn(x, y, color, shape){
+  const p = document.createElement('i'); p.className='particle';
+  const s = shape==='petal' ? 9 : shape==='dot' ? 6 : 7;
+  p.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${shape==='petal'?s*1.6:s}px;background:${color};border-radius:${shape==='dot'?'50%':shape==='petal'?'50% 50% 50% 0':'2px'};box-shadow:0 0 8px ${color}`;
+  document.body.appendChild(p); return p;
+}
+function burst(el, colors, count){
+  if(reduced() || !el) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+  for(let i=0;i<(count||16);i++){
+    const p = spawn(cx, cy, pick(colors), pick(['dot','sq','petal']));
+    const a = Math.random()*Math.PI*2, d = 50 + Math.random()*90;
+    p.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d}px)) rotate(${Math.random()*360}deg) scale(.3)`,opacity:0}],
+      {duration:650+Math.random()*350, easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => p.remove();
+  }
+}
+function confetti(colors){
+  if(reduced()) return;
+  colors = colors || ['#f4bf5a','#ec5f86','#ffd27a','#c08bff','#fff4ea'];
+  const W = innerWidth;
+  for(let i=0;i<70;i++){
+    const p = spawn(Math.random()*W, -20, pick(colors), pick(['sq','petal','dot']));
+    const dx = (Math.random()-.5)*160, rot = (Math.random()-.5)*900;
+    p.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:`translate(${dx}px, ${innerHeight+60}px) rotate(${rot}deg)`,opacity:.9}],
+      {duration:1800+Math.random()*1400, delay:Math.random()*400, easing:'cubic-bezier(.25,.5,.45,1)', fill:'backwards'}).onfinish = () => p.remove();
+  }
+}
+function celebrate(iconName, color, label){
+  const o = document.createElement('div'); o.className='celebrate';
+  o.innerHTML = `<div class="center">${icon(iconName,'',color)}<div class="lbl">${esc(label)}</div></div>`;
+  document.body.appendChild(o); confetti(); beep('crown'); buzz([40,60,40]);
+  setTimeout(()=>o.remove(), 1700);
+}
+
+// ---------- rendering ----------
 function topBar(title, back){
-  return `<div class="top">${back ? `<button class="icon-btn" data-act="back" aria-label="Back">←</button>` : '<span class="spacer"></span>'}
-  <h2>${title}</h2><button class="icon-btn" data-act="settings" aria-label="Settings">⚙️</button></div>`;
+  return `<div class="top">${back ? `<button class="icon-btn" data-act="back" aria-label="Back">${icon('back')}</button>` : '<span class="spacer"></span>'}
+  <h2>${title}</h2><button class="icon-btn" data-act="settings" aria-label="Settings">${icon('gear','', '#f4bf5a')}</button></div>`;
 }
 let backHandler = null;
 function render(html, onBack){
   stopTimer();
-  $app.innerHTML = html; backHandler = onBack || null;
+  $app.innerHTML = `<div class="screen enter">${html}</div>`; backHandler = onBack || null;
   window.scrollTo(0,0);
 }
 $app.addEventListener('click', e => {
@@ -68,7 +115,8 @@ $app.addEventListener('click', e => {
   if(b.dataset.act==='back'){ if(backHandler) backHandler(); else home(); }
   if(b.dataset.act==='settings') openSettings();
 });
-function confirmLeave(fn){ return () => askDialog('Leave this game?', 'Your progress in this game will be lost.', 'Leave', fn); }
+function confirmLeave(fn){ return () => askDialog('Leave this game?', 'Your progress in this game will be lost.', 'Leave', fn, false, 'back'); }
+function lives(n, max){ return `<div class="lives">${Array.from({length:max},(_,i)=>icon(i<n?'heart':'heartBroken', i<n?'':'lost', '#ec5f86')).join('')}</div>`; }
 
 // ---------- data ----------
 const cache = {};
@@ -77,7 +125,7 @@ async function loadJSON(path){
   const r = await fetch(path); if(!r.ok) throw new Error('load '+path);
   return cache[path] = await r.json();
 }
-// Each category has a stored random seed + pointer, so questions don't repeat until the whole category is used up.
+// Each category keeps a random seed + pointer, so questions don't repeat until the category is used up.
 const decks = {};
 async function nextQuestion(cat){
   const list = await loadJSON(`data/trivia/${cat}.json`);
@@ -98,93 +146,96 @@ async function nextQuestion(cat){
   const order = isTF ? [0,1] : shuffle(q.o.map((_,i)=>i));
   return {cat, id:cat+':'+idx, q:q.q, options:order.map(i=>q.o[i]), answer:order.indexOf(q.a)};
 }
-function prefetchAll(){ // make every category available offline in the background
+function prefetchAll(){
   setTimeout(()=>Object.keys(CATS).forEach((c,i)=>setTimeout(()=>fetch(`data/trivia/${c}.json`).catch(()=>{}), i*400)), 2500);
 }
 
-// ---------- timer ----------
+// ---------- timer (burning fuse) ----------
 let timerId=null;
 function startTimer(sec, onTimeout){
   stopTimer(); if(!sec) return;
-  const bar = document.querySelector('.timer i'); const t0 = Date.now();
+  const fuse = document.querySelector('.fuse'), bar = fuse && fuse.querySelector('i'), sparkEl = fuse && fuse.querySelector('b'); const t0 = Date.now();
   timerId = setInterval(()=>{
-    const left = Math.max(0, sec - (Date.now()-t0)/1000);
-    if(bar){ bar.style.width = (left/sec*100)+'%'; bar.style.backgroundPosition = (100-left/sec*100)+'% 0'; }
+    const left = Math.max(0, sec - (Date.now()-t0)/1000), pct = left/sec*100;
+    if(bar){ bar.style.width = pct+'%'; sparkEl.style.left = pct+'%'; fuse.classList.toggle('low', left<=5); }
     if(left<=0){ stopTimer(); onTimeout(); }
-  }, 100);
+  }, 80);
 }
 function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
 
 // ================= HOME =================
 function home(){
+  setHeat(0);
   const acc = stats.answered ? Math.round(stats.correct/stats.answered*100) : 0;
   render(`
-    <div class="top"><span class="spacer"></span><span style="flex:1"></span><button class="icon-btn" data-act="settings">⚙️</button></div>
-    <div class="logo"><h1>Mind Games</h1><p>Trivia · Would You Rather · Truth or Dare</p></div>
-    <button class="mode-card m-trivia" id="go-trivia"><span class="em">🧠</span><div><h3>Trivia</h3><p>48,000+ questions · spin the wheel or pick a topic</p></div></button>
-    <button class="mode-card m-wyr" id="go-wyr"><span class="em">🤔</span><div><h3>Would You Rather</h3><p>Tricky, funny, deep, gross & more</p></div></button>
-    <button class="mode-card m-tod" id="go-tod"><span class="em">🎲</span><div><h3>Truth or Dare</h3><p>From chill to ${settings.adult?'🔥 18+':'spicy (18+ in settings)'}</p></div></button>
-    <div class="home-foot"><span class="stat-pill">✅ ${stats.correct.toLocaleString()} correct</span><span class="stat-pill">🎯 ${acc}%</span><span class="stat-pill">🔥 best ${stats.bestStreak}</span></div>
+    <div class="top"><span class="spacer"></span><span style="flex:1"></span><button class="icon-btn" data-act="settings" aria-label="Settings">${icon('gear','','#f4bf5a')}</button></div>
+    <div class="logo"><div class="deco">${icon('candle','','#f4bf5a')}${icon('sparkle','','#ec5f86')}${icon('candle','','#f4bf5a')}</div>
+      <h1>Mind Games</h1><div class="tag">game night for two</div></div>
+    <div class="stagger">
+      <button class="mode-card m-trivia press" id="go-trivia"><span class="badge">${icon('trivia')}</span><div><h3>Trivia</h3><p>48,000+ questions · spin the wheel or pick a topic</p></div></button>
+      <button class="mode-card m-wyr press" id="go-wyr"><span class="badge">${icon('wyr')}</span><div><h3>Would You Rather</h3><p>Tricky, funny, deep, gross &amp; more</p></div></button>
+      <button class="mode-card m-tod press" id="go-tod"><span class="badge">${icon('tod')}</span><div><h3>Truth or Dare</h3><p>From chill to ${settings.adult?'red hot':'spicy (18+ in settings)'}</p></div></button>
+    </div>
+    <div class="home-foot"><span class="stat-pill">${icon('check','', '#5fd39a')} ${stats.correct.toLocaleString()} correct</span><span class="stat-pill">${icon('target','','#ec5f86')} ${acc}%</span><span class="stat-pill">${icon('flame','','#f4bf5a')} best streak ${stats.bestStreak}</span></div>
   `);
-  document.getElementById('go-trivia').onclick = triviaSetup;
-  document.getElementById('go-wyr').onclick = wyrSetup;
-  document.getElementById('go-tod').onclick = todSetup;
+  $('go-trivia').onclick = () => { beep('tap'); triviaSetup(); };
+  $('go-wyr').onclick = () => { beep('tap'); wyrSetup(); };
+  $('go-tod').onclick = () => { beep('tap'); todSetup(); };
 }
 
 // ================= TRIVIA =================
 const tset = Object.assign({players:1, mode:'classic', cat:'science', count:10, crowns:6}, store.get('tset', {}));
 function triviaSetup(){
   const modes = [
-    ['classic','🎡','Classic','Spin the wheel, fill the meter, win crowns'],
-    ['topic','📚','Topic Quiz','Pick one category'],
-    ['survival','💀','Survival','Random mix — how long can you last?'],
+    ['classic','wheel','#f4bf5a','Classic','Spin the wheel, fill the meter, win crowns'],
+    ['topic','book','#ec5f86','Topic Quiz','Pick one category'],
+    ['survival','hourglass','#c08bff','Survival','Random mix — how long can you last?'],
   ];
   render(`${topBar('Trivia', true)}
     <div class="section-title">Players</div>
-    <div class="seg" id="seg-p"><button data-v="1" class="${tset.players==1?'on':''}">👤 Solo</button><button data-v="2" class="${tset.players==2?'on':''}">👥 2 Players</button></div>
+    <div class="seg" id="seg-p"><button data-v="1" class="${tset.players==1?'on':''}">${icon('person')} Solo</button><button data-v="2" class="${tset.players==2?'on':''}">${icon('hearts')} 2 Players</button></div>
     <div class="section-title">Mode</div>
-    <div class="opt-list" id="modes">${modes.map(m=>`<button class="opt ${tset.mode===m[0]?'on':''}" data-v="${m[0]}"><span class="em">${m[1]}</span><span><b>${m[2]}</b><small>${m[3]}</small></span></button>`).join('')}</div>
+    <div class="opt-list stagger" id="modes">${modes.map(m=>`<button class="opt ${tset.mode===m[0]?'on':''}" data-v="${m[0]}">${icon(m[1],'',m[2])}<span><b>${m[3]}</b><small>${m[4]}</small></span></button>`).join('')}</div>
     <div id="mode-extra"></div>
-    <button class="big-btn" id="start">Play</button>
+    <button class="big-btn" id="start">${icon('sparkle')} Play</button>
   `);
   const extra = () => {
     let h='';
-    if(tset.mode==='classic') h = `<div class="section-title">Crowns to win</div><div class="seg" id="seg-c">${[4,6,8].map(n=>`<button data-v="${n}" class="${tset.crowns==n?'on':''}">👑 ${n}</button>`).join('')}</div>`;
-    if(tset.mode==='topic') h = `<div class="section-title">Category</div><div class="chips" id="cats">${Object.entries(CATS).map(([k,c])=>`<button class="chip ${tset.cat===k?'on':''}" style="--c:${c.c}" data-v="${k}">${c.em} ${c.name}</button>`).join('')}</div>
+    if(tset.mode==='classic') h = `<div class="section-title">Crowns to win</div><div class="seg" id="seg-c">${[4,6,8].map(n=>`<button data-v="${n}" class="${tset.crowns==n?'on':''}">${icon('crown','','#f4bf5a')} ${n}</button>`).join('')}</div>`;
+    if(tset.mode==='topic') h = `<div class="section-title">Category</div><div class="chips" id="cats">${Object.entries(CATS).map(([k,c])=>`<button class="chip ${tset.cat===k?'on':''}" style="--c:${c.c}" data-v="${k}">${icon(c.ic,'',c.c)} ${c.name}</button>`).join('')}</div>
       <div class="section-title">Questions${tset.players==2?' (each)':''}</div><div class="seg" id="seg-n">${[10,20,50].map(n=>`<button data-v="${n}" class="${tset.count==n?'on':''}">${n}</button>`).join('')}</div>`;
-    document.getElementById('mode-extra').innerHTML = h;
+    $('mode-extra').innerHTML = h;
     bindSeg('seg-c', v=>tset.crowns=+v); bindSeg('seg-n', v=>tset.count=+v);
-    const cats = document.getElementById('cats');
-    if(cats) cats.onclick = e => { const b=e.target.closest('.chip'); if(!b) return; tset.cat=b.dataset.v; cats.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===b)); };
+    const cats = $('cats');
+    if(cats) cats.onclick = e => { const b=e.target.closest('.chip'); if(!b) return; beep('tap'); tset.cat=b.dataset.v; cats.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===b)); };
   };
   bindSeg('seg-p', v=>{ tset.players=+v; extra(); });
-  document.getElementById('modes').onclick = e => { const b=e.target.closest('.opt'); if(!b) return; tset.mode=b.dataset.v; document.querySelectorAll('#modes .opt').forEach(x=>x.classList.toggle('on',x===b)); extra(); };
+  $('modes').onclick = e => { const b=e.target.closest('.opt'); if(!b) return; beep('tap'); tset.mode=b.dataset.v; document.querySelectorAll('#modes .opt').forEach(x=>x.classList.toggle('on',x===b)); extra(); };
   extra();
-  document.getElementById('start').onclick = () => { store.set('tset', tset); startTrivia(); };
+  $('start').onclick = () => { store.set('tset', tset); startTrivia(); };
 }
 function bindSeg(id, fn){
-  const el = document.getElementById(id); if(!el) return;
-  el.onclick = e => { const b=e.target.closest('button'); if(!b) return; el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); fn(b.dataset.v); };
+  const el = $(id); if(!el) return;
+  el.onclick = e => { const b=e.target.closest('button'); if(!b) return; beep('tap'); el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); fn(b.dataset.v); };
 }
 
-let G = null; // current trivia game
+let G = null;
 function startTrivia(){
   const names = tset.players==2 ? [settings.p1, settings.p2] : [settings.p1];
-  G = {mode:tset.mode, players:names.map(n=>({name:n, score:0, crowns:[], meter:0, lives:3, streak:0, asked:0})), turn:0, streak:0, total:0, startedAt:Date.now()};
-  if(G.mode==='classic') classicSpin();
-  else nextTopicOrSurvival();
+  G = {mode:tset.mode, players:names.map(n=>({name:n, score:0, crowns:[], meter:0, lives:3, asked:0})), turn:0, streak:0, total:0, startedAt:Date.now(), newCrown:null};
+  if(G.mode==='classic') classicSpin(); else nextTopicOrSurvival();
 }
 function playersBar(){
   if(!G) return '';
   return `<div class="players">${G.players.map((p,i)=>{
     let inner = '';
     if(G.mode==='classic'){
-      inner = `<div class="crowns">${WHEEL.map(c=>`<span class="crown ${p.crowns.includes(c)?'got':''}" style="--c:${CATS[c].c}">${CATS[c].em}</span>`).join('')}</div>
+      inner = `<div class="crowns">${WHEEL.map(c=>`<span class="crown ${p.crowns.includes(c)?'got':''} ${G.newCrown===c&&i===G.turn?'new':''}" style="--c:${CATS[c].c}">${icon(CATS[c].ic,'',CATS[c].c)}</span>`).join('')}</div>
         <div class="meter">${[0,1,2].map(k=>`<i class="${k<p.meter?'on':''}"></i>`).join('')}</div>`;
-      if(G.players.length===1) inner += `<div class="muted" style="font-size:13px;font-weight:800;margin-top:4px">${'❤️'.repeat(p.lives)}${'🖤'.repeat(3-p.lives)}</div>`;
+      if(G.players.length===1) inner += lives(p.lives,3);
     } else if(G.mode==='survival'){
-      inner = `<div class="sc">${p.score}</div>${G.players.length>1?`<div style="font-size:13px">${'❤️'.repeat(p.lives)}${'🖤'.repeat(Math.max(0,3-p.lives))}</div>`:''}`;
-    } else inner = `<div class="sc">${p.score}<span class="muted" style="font-size:14px"> / ${p.asked}</span></div>`;
+      inner = `<div class="sc">${p.score}</div>${G.players.length>1?lives(Math.max(0,p.lives),3):''}`;
+    } else inner = `<div class="sc">${p.score}<span class="muted" style="font-size:14px;font-family:var(--body)"> / ${p.asked}</span></div>`;
     return `<div class="pcard ${G.players.length>1 && i===G.turn?'turn':''}"><div class="nm">${esc(p.name)}</div>${inner}</div>`;
   }).join('')}</div>`;
 }
@@ -193,62 +244,74 @@ function playersBar(){
 let wheelAngle = 0;
 function wheelSVG(){
   const n=WHEEL.length, r=100, seg=360/n;
-  let paths='';
+  let paths='', icons='';
   WHEEL.forEach((c,i)=>{
     const a0=(i*seg-90-seg/2)*Math.PI/180, a1=((i+1)*seg-90-seg/2)*Math.PI/180;
     const x0=100+r*Math.cos(a0), y0=100+r*Math.sin(a0), x1=100+r*Math.cos(a1), y1=100+r*Math.sin(a1);
-    const am=(i*seg-90)*Math.PI/180, tx=100+68*Math.cos(am), ty=100+68*Math.sin(am);
-    paths += `<path d="M100,100 L${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} Z" fill="${CATS[c].c}" stroke="#120f2b" stroke-width="2"/>
-      <text x="${tx}" y="${ty}" font-size="22" text-anchor="middle" dominant-baseline="central">${CATS[c].em}</text>`;
+    paths += `<path d="M100,100 L${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 0 1 ${x1.toFixed(2)},${y1.toFixed(2)} Z" fill="${CATS[c].c}"/>`;
+    const am=(i*seg-90)*Math.PI/180, tx=100+66*Math.cos(am), ty=100+66*Math.sin(am), ic=ICONS[CATS[c].ic];
+    icons += `<svg class="seg-ic" x="${(tx-14).toFixed(2)}" y="${(ty-14).toFixed(2)}" width="28" height="28" viewBox="0 0 24 24" overflow="visible"><g transform="rotate(${i*seg} 12 12)">${ic.f?`<g fill="#fff" opacity=".55">${ic.f}</g>`:''}<g class="ic-s" filter="url(#sketch)">${ic.s}</g></g></svg>`;
   });
-  return `<svg class="wheel" id="wheel" viewBox="0 0 200 200" style="transform:rotate(${wheelAngle}deg)">${paths}<circle cx="100" cy="100" r="99" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+  const lines = WHEEL.map((_,i)=>{ const a=(i*seg-90-seg/2)*Math.PI/180; return `<line x1="100" y1="100" x2="${(100+r*Math.cos(a)).toFixed(2)}" y2="${(100+r*Math.sin(a)).toFixed(2)}" stroke="#2a1230" stroke-width="2.5"/>`; }).join('');
+  return `<svg class="wheel" id="wheel" viewBox="0 0 200 200" style="transform:rotate(${wheelAngle}deg)">
+    <defs><radialGradient id="wshade" cx="50%" cy="50%" r="50%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".22"/></radialGradient></defs>
+    ${paths}<circle cx="100" cy="100" r="100" fill="url(#wshade)"/>${lines}${icons}</svg>`;
 }
+function bulbs(n){ let h=''; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, c=Math.cos(a), s=Math.sin(a); h += `<span class="bulb" style="left:calc(${(50+50*c).toFixed(2)}% + ${(6*c).toFixed(2)}px);top:calc(${(50+50*s).toFixed(2)}% + ${(6*s).toFixed(2)}px)"></span>`; } return h; }
 function classicSpin(){
   const p = G.players[G.turn];
   render(`${topBar('Classic', true)}${playersBar()}
-    <p class="center muted" style="font-weight:800;margin:4px 0">${G.players.length>1?esc(p.name)+"'s turn · ":''}Tap SPIN</p>
-    <div class="wheel-wrap"><div class="pointer"></div>${wheelSVG()}<button class="hub" id="spin">SPIN</button></div>
-    <p class="center muted" style="margin-top:18px;font-weight:700;font-size:14px">3 correct answers in a row = a shot at a 👑 crown.<br>Collect ${tset.crowns} crowns to win.</p>
+    <div class="wheel-wrap" id="ww"><div class="rim"></div>${bulbs(18)}
+      <svg class="pointer" viewBox="0 0 34 44"><path d="M17 42 L4 14 A13 13 0 1 1 30 14 Z" fill="#f4bf5a" stroke="#2a1230" stroke-width="2.5"/><circle cx="17" cy="13" r="5" fill="#fff4ea"/></svg>
+      ${wheelSVG()}<button class="hub" id="spin">SPIN</button></div>
+    <div class="landed" id="landed">${G.players.length>1?`<span class="hand" style="color:var(--gold)">${esc(p.name)}'s turn</span>`:''}</div>
+    <p class="hint">3 right in a row = a shot at a crown.<br>Collect ${tset.crowns} crowns to win.</p>
   `, confirmLeave(home));
-  const btn = document.getElementById('spin');
+  G.newCrown = null;
+  const btn = $('spin');
   btn.onclick = () => {
-    btn.disabled = true; beep('spin'); buzz(20);
+    btn.disabled = true; buzz(15); $('ww').classList.add('spinning');
     const i = Math.floor(Math.random()*WHEEL.length), seg = 360/WHEEL.length;
     const target = 360 - i*seg + (Math.random()-.5)*seg*0.6;
     wheelAngle = wheelAngle - (wheelAngle % 360) + 360*5 + target;
-    document.getElementById('wheel').style.transform = `rotate(${wheelAngle}deg)`;
-    setTimeout(()=>{ beep('tick'); askQuestion(WHEEL[i], {}); }, 3800);
+    $('wheel').style.transform = `rotate(${wheelAngle}deg)`;
+    // ticking that slows down with the wheel
+    let t = 0; const ticks = []; for(let k=0;k<26;k++){ t += 40 + k*k*0.75; if(t<3500) ticks.push(setTimeout(()=>beep('tick'), t)); }
+    setTimeout(()=>{
+      $('ww').classList.remove('spinning'); const c = CATS[WHEEL[i]];
+      const l = $('landed'); l.innerHTML = `<span style="display:inline-flex;align-items:center;gap:8px;color:${c.c}">${icon(c.ic,'lg',c.c)} ${c.name}</span>`; l.classList.add('show');
+      beep('flip'); buzz(25);
+      setTimeout(()=>askQuestion(WHEEL[i], {}), 850);
+    }, 3900);
   };
 }
 function crownPick(){
   const p = G.players[G.turn];
   const missing = WHEEL.filter(c=>!p.crowns.includes(c));
-  render(`${topBar('Crown time! 👑', true)}${playersBar()}
-    <p class="center" style="font-weight:800">Meter full! Pick a category. Get it right to win its crown.</p>
-    <div class="opt-list">${missing.map(c=>`<button class="opt" data-v="${c}" style="border-color:${CATS[c].c}"><span class="em">${CATS[c].em}</span><b>${CATS[c].name}</b></button>`).join('')}</div>
+  render(`${topBar('Crown time', true)}${playersBar()}
+    <p class="center hand" style="color:var(--gold);margin:6px 0 12px">Meter's full! Pick a category — get it right to win its crown.</p>
+    <div class="opt-list stagger">${missing.map(c=>`<button class="opt" data-v="${c}" style="border-color:${CATS[c].c}55">${icon(CATS[c].ic,'',CATS[c].c)}<b>${CATS[c].name}</b></button>`).join('')}</div>
   `, confirmLeave(home));
-  document.querySelector('.opt-list').onclick = e => { const b=e.target.closest('.opt'); if(b) askQuestion(b.dataset.v, {crown:true}); };
+  document.querySelector('.opt-list').onclick = e => { const b=e.target.closest('.opt'); if(b){ beep('tap'); askQuestion(b.dataset.v, {crown:true}); } };
 }
 
 // --- Topic & Survival ---
 function nextTopicOrSurvival(){
-  const p = G.players[G.turn];
   if(G.mode==='topic' && G.players.every(x=>x.asked>=tset.count)) return triviaResults();
-  const cat = G.mode==='topic' ? tset.cat : pick(WHEEL);
-  askQuestion(cat, {});
+  askQuestion(G.mode==='topic' ? tset.cat : pick(WHEEL), {});
 }
 
-// --- Asking a question (shared) ---
+// --- Asking a question ---
 async function askQuestion(cat, opts){
   let q;
   try{ q = await nextQuestion(cat); }
-  catch(e){ render(`${topBar('Oops', true)}<p class="center">Couldn't load questions. Check your connection and try again.</p><button class="big-btn" id="retry">Retry</button>`); document.getElementById('retry').onclick=()=>askQuestion(cat,opts); return; }
+  catch(e){ render(`${topBar('Oops', true)}<p class="center">Couldn't load questions. Check your connection and try again.</p><button class="big-btn" id="retry">${icon('reset')} Retry</button>`); $('retry').onclick=()=>askQuestion(cat,opts); return; }
   const p = G.players[G.turn], c = CATS[cat];
-  const label = G.mode==='topic' ? `Q ${p.asked+1}/${tset.count}` : (G.players.length>1 ? esc(p.name) : '');
-  render(`${topBar(opts.crown?'Crown question 👑':c.name, true)}${playersBar()}
-    <div class="qhead"><span class="cat-tag" style="--c:${c.c}">${c.em} ${c.name}</span><span class="muted" style="font-weight:800">${label}</span></div>
-    <div class="timer ${settings.timer?'':'hidden'}"><i></i></div>
-    <div class="qcard pop ${opts.crown?'crownq':''}">${esc(q.q)}</div>
+  const label = G.mode==='topic' ? `Q ${p.asked+1} of ${tset.count}` : (G.players.length>1 ? esc(p.name) : '');
+  render(`${topBar(opts.crown?'Crown question':c.name, true)}${playersBar()}
+    <div class="qhead"><span class="cat-tag" style="--c:${c.c}">${icon(c.ic,'',c.c)} ${c.name}</span><span class="muted" style="font-weight:800">${label}</span></div>
+    ${settings.timer?'<div class="fuse"><i></i><b></b></div>':''}
+    <div class="qcard ${opts.crown?'crownq':''}">${opts.crown?`<span class="corner">${icon('crown','dark','#f4bf5a')}</span>`:''}${esc(q.q)}</div>
     <div class="answers">${q.options.map((o,i)=>`<button class="ans" data-i="${i}"><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
     <div class="feedback" id="fb"></div>
     <div id="after"></div>
@@ -256,21 +319,22 @@ async function askQuestion(cat, opts){
   let done = false;
   const finish = (chosen) => {
     if(done) return; done = true; stopTimer();
-    const right = chosen === q.answer;
-    document.querySelectorAll('.ans').forEach((b,i)=>{ b.disabled=true; if(i===q.answer) b.classList.add('right'); else if(i===chosen) b.classList.add('wrong'); else b.classList.add('dim'); });
-    const fb = document.getElementById('fb');
-    fb.textContent = right ? pick(['Correct! 🎉','Nailed it! 🔥','Big brain! 🧠','Yes! ✨']) : (chosen===-1 ? "⏰ Time's up!" : pick(['Nope! 😬','Wrong! 💥','So close… 🙈']));
-    fb.className = 'feedback ' + (right?'good':'bad');
+    const right = chosen === q.answer, btns = document.querySelectorAll('.ans');
+    btns.forEach((b,i)=>{ b.disabled=true; b.style.animationDelay='0s'; if(i===q.answer) b.classList.add('right'); else if(i===chosen) b.classList.add('wrong'); else b.classList.add('dim'); });
+    const fb = $('fb');
+    fb.textContent = right ? pick(GOOD_LINES) : (chosen===-1 ? "Time's up!" : pick(BAD_LINES));
+    fb.className = 'feedback show ' + (right?'good':'bad');
     beep(right?'good':'bad'); buzz(right?30:[60,40,60]);
-    if(!right) document.querySelector('.qcard').classList.add('shake');
-    // stats
+    if(right) burst(btns[q.answer], ['#f4bf5a','#ffd27a','#5fd39a','#fff4ea'], 18);
     stats.answered++; if(right) stats.correct++;
     const pc = stats.perCat[cat] = stats.perCat[cat] || {a:0,c:0}; pc.a++; if(right) pc.c++;
     G.streak = right ? G.streak+1 : 0; stats.bestStreak = Math.max(stats.bestStreak, G.streak); saveStats();
-    applyResult(cat, right, opts);
-    document.getElementById('after').innerHTML = `<button class="big-btn alt" id="next">Next</button><button class="report" id="report">🚩 Report a bad question</button>`;
-    document.getElementById('next').onclick = afterAnswer;
-    document.getElementById('report').onclick = () => { flagged.add(q.id); store.set('flagged',[...flagged]); toast("Thanks! You won't see that one again."); document.getElementById('report').remove(); };
+    const wonCrown = applyResult(cat, right, opts);
+    $('after').innerHTML = `<button class="big-btn alt" id="next">Next ${icon('back','','#fff')}</button><button class="report" id="report">${icon('flag','','#c4a5b8')} Report a bad question</button>`;
+    $('next').querySelector('.ic').style.transform = 'scaleX(-1)';
+    $('next').onclick = afterAnswer;
+    $('report').onclick = () => { flagged.add(q.id); store.set('flagged',[...flagged]); toast("Thanks! You won't see that one again."); $('report').remove(); };
+    if(wonCrown) setTimeout(()=>celebrate('crown', '#f4bf5a', `${c.name} crown!`), 350);
   };
   document.querySelector('.answers').onclick = e => { const b=e.target.closest('.ans'); if(b) finish(+b.dataset.i); };
   startTimer(settings.timer, ()=>finish(-1));
@@ -278,83 +342,87 @@ async function askQuestion(cat, opts){
 
 let pendingNext = null;
 function applyResult(cat, right, opts){
-  const p = G.players[G.turn], multi = G.players.length>1;
+  const p = G.players[G.turn], multi = G.players.length>1; let wonCrown = false;
   p.asked++; G.total++;
   if(G.mode==='classic'){
     if(right){
-      if(opts.crown){ p.crowns.push(cat); p.meter=0; }
+      if(opts.crown){ p.crowns.push(cat); p.meter=0; wonCrown = true; G.newCrown = cat; }
       else p.meter = Math.min(3, p.meter+1);
-      if(p.crowns.length >= tset.crowns) return pendingNext = () => triviaResults(G.turn);
+      if(p.crowns.length >= tset.crowns){ pendingNext = () => triviaResults(G.turn); return wonCrown; }
       pendingNext = p.meter>=3 ? crownPick : classicSpin;
     } else {
       if(opts.crown) p.meter = 0;
-      if(!multi){ p.lives--; if(p.lives<=0) return pendingNext = () => triviaResults(); pendingNext = classicSpin; }
+      if(!multi){ p.lives--; pendingNext = p.lives<=0 ? () => triviaResults() : classicSpin; }
       else { G.turn = (G.turn+1)%G.players.length; pendingNext = () => passScreen(classicSpin); }
     }
   } else if(G.mode==='topic'){
     if(right) p.score++;
     if(multi){ G.turn = (G.turn+1)%G.players.length; pendingNext = () => (G.players.every(x=>x.asked>=tset.count) ? triviaResults() : passScreen(nextTopicOrSurvival)); }
     else pendingNext = nextTopicOrSurvival;
-  } else { // survival
+  } else {
     if(right) p.score++; else p.lives -= multi ? 1 : 3;
-    if(!multi){ if(p.lives<=0){ stats.bestSurvival=Math.max(stats.bestSurvival,p.score); saveStats(); return pendingNext = () => triviaResults(); } pendingNext = nextTopicOrSurvival; }
-    else {
+    if(!multi){
+      if(p.lives<=0){ stats.bestSurvival=Math.max(stats.bestSurvival,p.score); saveStats(); pendingNext = () => triviaResults(); }
+      else pendingNext = nextTopicOrSurvival;
+    } else {
       const alive = G.players.filter(x=>x.lives>0);
-      if(alive.length<=1) return pendingNext = () => triviaResults(alive.length ? G.players.indexOf(alive[0]) : undefined);
-      do { G.turn = (G.turn+1)%G.players.length; } while(G.players[G.turn].lives<=0);
-      pendingNext = () => passScreen(nextTopicOrSurvival);
+      if(alive.length<=1) pendingNext = () => triviaResults(alive.length ? G.players.indexOf(alive[0]) : undefined);
+      else { do { G.turn = (G.turn+1)%G.players.length; } while(G.players[G.turn].lives<=0); pendingNext = () => passScreen(nextTopicOrSurvival); }
     }
   }
+  return wonCrown;
 }
 function afterAnswer(){ const f = pendingNext; pendingNext=null; f && f(); }
 function passScreen(next){
   const p = G.players[G.turn];
-  render(`${topBar('', true)}${playersBar()}<div class="pass"><span class="em">📱</span><h2>${esc(p.name)}'s turn</h2><p class="muted" style="font-weight:800">Pass the phone!</p><button class="big-btn" id="ready" style="max-width:320px">I'm ready</button></div>`, confirmLeave(home));
-  document.getElementById('ready').onclick = next;
+  render(`${topBar('', true)}${playersBar()}<div class="pass">${icon('phone','','#ec5f86')}<h2>${esc(p.name)}'s turn</h2><p class="hand" style="color:var(--gold)">pass the phone ♥</p><button class="big-btn" id="ready" style="max-width:320px">I'm ready</button></div>`, confirmLeave(home));
+  $('ready').onclick = () => { beep('tap'); next(); };
 }
 function triviaResults(winnerIdx){
   const multi = G.players.length>1;
-  let em='🏆', title='', sub='', big='';
+  let ic='trophy', col='#f4bf5a', title='', sub='', big='', win=true;
   if(G.mode==='classic'){
     const p = G.players[0];
-    if(multi){ title = `${esc(G.players[winnerIdx].name)} wins!`; sub = `Collected ${tset.crowns} crowns 👑`; }
-    else if(winnerIdx===0){ const m=Math.round((Date.now()-G.startedAt)/60000); title='You win!'; sub=`${tset.crowns} crowns in ${G.total} questions (${m} min)`; }
-    else { em='💔'; title='Out of lives'; sub=`You got ${p.crowns.length} of ${tset.crowns} crowns`; }
+    if(multi){ title = `${esc(G.players[winnerIdx].name)} wins!`; sub = `Collected ${tset.crowns} crowns`; }
+    else if(winnerIdx===0){ const m=Math.max(1,Math.round((Date.now()-G.startedAt)/60000)); title='You win!'; sub=`${tset.crowns} crowns in ${G.total} questions · ${m} min`; }
+    else { ic='heartBroken'; col='#ec5f86'; title='Out of lives'; sub=`You got ${p.crowns.length} of ${tset.crowns} crowns`; win=false; }
   } else if(G.mode==='topic'){
-    if(multi){ const [a,b]=G.players; title = a.score===b.score ? "It's a tie!" : `${esc((a.score>b.score?a:b).name)} wins!`; em = a.score===b.score?'🤝':'🏆'; }
-    else { const p=G.players[0], pct=p.score/tset.count; big = `${p.score}/${tset.count}`; title = pct>=.9?'Genius!':pct>=.7?'Great job!':pct>=.5?'Not bad!':'Keep practicing!'; em = pct>=.7?'🏆':pct>=.5?'👍':'📚'; sub = CATS[tset.cat].name; }
+    if(multi){ const [a,b]=G.players; if(a.score===b.score){ ic='handshake'; title="It's a tie!"; } else title = `${esc((a.score>b.score?a:b).name)} wins!`; }
+    else { const p=G.players[0], pct=p.score/tset.count; big = `${p.score}/${tset.count}`; title = pct>=.9?'Genius!':pct>=.7?'Great job!':pct>=.5?'Not bad!':'Keep practicing!'; if(pct<.7){ ic=pct>=.5?'sparkle':'book'; col=pct>=.5?'#f4bf5a':'#c08bff'; win=pct>=.5; } sub = CATS[tset.cat].name; }
   } else {
     if(multi){ title = winnerIdx!=null ? `${esc(G.players[winnerIdx].name)} survives!` : 'Everyone is out!'; }
-    else { em='💀'; big = G.players[0].score; title='Streak over'; sub = `Best survival: ${stats.bestSurvival}`; }
+    else { ic='hourglass'; col='#c08bff'; big = G.players[0].score; title='Streak over'; sub = `Best survival: ${stats.bestSurvival}`; win = G.players[0].score>=stats.bestSurvival && G.players[0].score>0; }
   }
-  if(multi || (G.mode==='classic' && winnerIdx===0) || em==='🏆') beep('win');
-  const board = multi ? `<div class="board">${G.players.map(p=>`<div class="opt"><b>${esc(p.name)}</b><span class="display" style="font-size:20px">${G.mode==='classic'? p.crowns.length+' 👑' : p.score}</span></div>`).join('')}</div>` : '';
-  render(`${topBar('Results', true)}<div class="result pop"><div class="em">${em}</div>${big!==''?`<div class="score-big">${big}</div>`:''}<h2>${title}</h2><p class="muted" style="font-weight:800">${sub}</p>${board}</div>
-    <button class="big-btn" id="again">Play again</button><button class="ghost-btn" id="menu">Change mode</button>`, home);
-  document.getElementById('again').onclick = startTrivia;
-  document.getElementById('menu').onclick = triviaSetup;
+  const board = multi ? `<div class="board stagger">${G.players.map(p=>`<div class="opt"><b>${esc(p.name)}</b><span class="v">${G.mode==='classic'? p.crowns.length+' '+icon('crown','sm','#f4bf5a') : p.score}</span></div>`).join('')}</div>` : '';
+  render(`${topBar('Results', true)}<div class="result">${icon(ic,'hero',col)}${big!==''?`<div class="score-big">${big}</div>`:''}<h2>${title}</h2><p class="muted" style="font-weight:800">${sub}</p>${board}</div>
+    <button class="big-btn" id="again">${icon('reset')} Play again</button><button class="ghost-btn" id="menu">Change mode</button>`, home);
+  if(win){ beep('win'); setTimeout(confetti, 250); }
+  $('again').onclick = startTrivia;
+  $('menu').onclick = triviaSetup;
   G = null;
 }
 
 // ================= WOULD YOU RATHER =================
 const wset = Object.assign({mode:'solo', packs:['tricky','funny','deep','powers']}, store.get('wset', {}));
+let W = null;
 async function wyrSetup(){
+  setHeat(0);
   const packs = await loadJSON('data/wyr.json');
-  const modes = [['solo','👤','Solo','Just pick and think about it'],['match','💞','Match','Both pick secretly — did you match?'],['guess','🔮','Guess','Guess what the other person picked']];
+  const modes = [['solo','person','#f4bf5a','Solo','Just pick and think about it'],['match','hearts','#ec5f86','Match','Both pick secretly — did you match?'],['guess','orb','#c08bff','Guess','Guess what the other person picked']];
   render(`${topBar('Would You Rather', true)}
     <div class="section-title">Mode</div>
-    <div class="opt-list" id="modes">${modes.map(m=>`<button class="opt ${wset.mode===m[0]?'on':''}" data-v="${m[0]}"><span class="em">${m[1]}</span><span><b>${m[2]}</b><small>${m[3]}</small></span></button>`).join('')}</div>
+    <div class="opt-list stagger" id="modes">${modes.map(m=>`<button class="opt ${wset.mode===m[0]?'on':''}" data-v="${m[0]}">${icon(m[1],'',m[2])}<span><b>${m[3]}</b><small>${m[4]}</small></span></button>`).join('')}</div>
     <div class="section-title">Packs</div>
-    <div class="chips" id="packs">${Object.entries(packs).map(([k,p])=>{ const locked = p.adult && !settings.adult; return `<button class="chip ${wset.packs.includes(k)&&!locked?'on':''} ${locked?'locked':''}" data-v="${k}" data-locked="${locked}">${p.emoji} ${p.name}${locked?' 🔒':''} <span class="muted">${p.items.length}</span></button>`; }).join('')}</div>
-    <button class="big-btn" id="start">Play</button>
+    <div class="chips" id="packs">${Object.entries(packs).map(([k,p])=>{ const locked = p.adult && !settings.adult, col = WYR_COLORS[k]||'#f4bf5a'; return `<button class="chip ${wset.packs.includes(k)&&!locked?'on':''} ${locked?'locked':''}" style="--c:${col}" data-v="${k}" data-locked="${locked}">${icon(locked?'lock':(ICON_FOR.wyr[k]||'sparkle'),'',col)} ${p.name} <span class="n">${p.items.length}</span></button>`; }).join('')}</div>
+    <button class="big-btn" id="start">${icon('sparkle')} Play</button>
   `);
-  document.getElementById('modes').onclick = e => { const b=e.target.closest('.opt'); if(!b) return; wset.mode=b.dataset.v; document.querySelectorAll('#modes .opt').forEach(x=>x.classList.toggle('on',x===b)); };
-  document.getElementById('packs').onclick = e => {
+  $('modes').onclick = e => { const b=e.target.closest('.opt'); if(!b) return; beep('tap'); wset.mode=b.dataset.v; document.querySelectorAll('#modes .opt').forEach(x=>x.classList.toggle('on',x===b)); };
+  $('packs').onclick = e => {
     const b=e.target.closest('.chip'); if(!b) return;
-    if(b.dataset.locked==='true') return toast('Turn on 18+ content in Settings ⚙️');
-    const k=b.dataset.v; wset.packs = wset.packs.includes(k) ? wset.packs.filter(x=>x!==k) : [...wset.packs,k]; b.classList.toggle('on');
+    if(b.dataset.locked==='true') return toast('Turn on 18+ content in Settings');
+    beep('tap'); const k=b.dataset.v; wset.packs = wset.packs.includes(k) ? wset.packs.filter(x=>x!==k) : [...wset.packs,k]; b.classList.toggle('on');
   };
-  document.getElementById('start').onclick = () => {
+  $('start').onclick = () => {
     const active = wset.packs.filter(k=>packs[k] && (!packs[k].adult || settings.adult));
     if(!active.length) return toast('Pick at least one pack');
     store.set('wset', wset);
@@ -363,44 +431,43 @@ async function wyrSetup(){
     wyrRound();
   };
 }
-let W = null;
-function wyrCard(item, extraTop){
-  return `<div class="wyr-q">${extraTop||'Would you rather…'}</div>
-  <div class="wyr"><button class="wyr-opt wyr-a" data-v="0">${esc(item.a)}</button><div class="or">OR</div><button class="wyr-opt wyr-b" data-v="1">${esc(item.b)}</button></div>`;
+function wyrCard(item, prompt){
+  return `<div class="wyr-q">${prompt||'Would you rather…'}</div>
+  <div class="wyr"><button class="wyr-opt wyr-a" data-v="0"><span class="t">${esc(item.a)}</span></button><div class="or">or</div><button class="wyr-opt wyr-b" data-v="1"><span class="t">${esc(item.b)}</span></button></div>`;
 }
 function wyrRound(){
   if(W.i >= W.deck.length){ W.deck = shuffle(W.deck); W.i = 0; toast('You went through every question — reshuffled!'); }
-  const item = W.deck[W.i];
-  const names = [settings.p1, settings.p2];
-  const header = W.mode==='match' ? `<p class="center muted" style="font-weight:800;margin:0 0 8px">💞 Matches: ${W.matches}/${W.rounds}</p>`
-               : W.mode==='guess' ? `<p class="center muted" style="font-weight:800;margin:0 0 8px">🔮 ${esc(names[0])} ${W.score[0]} · ${esc(names[1])} ${W.score[1]}</p>` : '';
-  const leave = W.mode==='solo' ? null : confirmLeave(home);
+  const item = W.deck[W.i], names = [settings.p1, settings.p2];
+  setHeat(item.pack==='spicy' ? 3 : 0);
+  const header = W.mode==='match' ? `<div class="score-line"><span class="stat-pill">${icon('hearts','','#ec5f86')} ${W.matches} of ${W.rounds} matched</span></div>`
+               : W.mode==='guess' ? `<div class="score-line"><span class="stat-pill">${icon('orb','','#c08bff')} ${esc(names[0])} ${W.score[0]} · ${esc(names[1])} ${W.score[1]}</span></div>` : '';
+  const next = () => { beep('tap'); W.i++; wyrRound(); };
   if(W.mode==='solo'){
     render(`${topBar('Would You Rather', true)}${wyrCard(item)}<div id="after" style="min-height:90px"></div>`, wyrSetup);
-    bindWyr(v => { markPick(v); document.getElementById('after').innerHTML = `<button class="big-btn alt" id="next">Next</button>`; document.getElementById('next').onclick = () => { W.i++; wyrRound(); }; });
+    bindWyr(v => { markPick(v); $('after').innerHTML = `<button class="big-btn alt" id="next">Next</button>`; $('next').onclick = next; });
     return;
   }
-  // 2-player: first picker chooses secretly
+  const leave = confirmLeave(home);
   const first = W.mode==='guess' ? W.chooser : 0, second = 1-first;
-  const prompt1 = `${esc(names[first])}, pick secretly 🤫`;
-  render(`${topBar('Would You Rather', true)}${header}${wyrCard(item, prompt1)}`, leave);
+  render(`${topBar('Would You Rather', true)}${header}${wyrCard(item, `${esc(names[first])}, pick secretly…`)}`, leave);
   bindWyr(v1 => {
-    buzz(20);
-    render(`${topBar('', true)}<div class="pass"><span class="em">🙈</span><h2>Pass to ${esc(names[second])}</h2><p class="muted" style="font-weight:800">${W.mode==='match'?'Now you pick — no peeking!':'Guess what they picked!'}</p><button class="big-btn" id="ready" style="max-width:320px">I'm ready</button></div>`, leave);
-    document.getElementById('ready').onclick = () => {
+    buzz(20); beep('tap');
+    render(`${topBar('', true)}<div class="pass">${icon('phone','','#ec5f86')}<h2>Pass to ${esc(names[second])}</h2><p class="hand" style="color:var(--gold)">${W.mode==='match'?'your turn to pick — no peeking!':'can you guess what they picked?'}</p><button class="big-btn" id="ready" style="max-width:320px">I'm ready</button></div>`, leave);
+    $('ready').onclick = () => {
       const prompt2 = W.mode==='match' ? `${esc(names[second])}, your pick` : `${esc(names[second])}: what did ${esc(names[first])} pick?`;
       render(`${topBar('Would You Rather', true)}${header}${wyrCard(item, prompt2)}<div id="after"></div>`, leave);
       bindWyr(v2 => {
         W.rounds++;
-        const same = v1===v2;
-        const opts = document.querySelectorAll('.wyr-opt');
-        opts.forEach((o,i)=>{ o.disabled=true; const who=[]; if(i===v1) who.push(names[first]); if(W.mode==='match' && i===v2) who.push(names[second]); if(who.length){ o.classList.add('picked'); o.insertAdjacentHTML('beforeend',`<span class="who">${who.map(esc).join(' & ')} ✓</span>`);} else o.classList.add('faded'); });
-        let msg;
-        if(W.mode==='match'){ if(same) W.matches++; msg = same ? '💞 It\'s a match!' : '⚡ Split! Defend your choice.'; }
-        else { if(same) W.score[second]++; msg = same ? `🔮 ${esc(names[second])} guessed right! +1` : `❌ Wrong! ${esc(names[first])} picked the other one.`; W.chooser = second; }
+        const same = v1===v2, opts = document.querySelectorAll('.wyr-opt');
+        opts.forEach((o,i)=>{ o.disabled=true; const who=[]; if(i===v1) who.push(names[first]); if(W.mode==='match' && i===v2) who.push(names[second]);
+          if(who.length){ o.classList.add('picked'); o.insertAdjacentHTML('beforeend',`<span class="who"><span>${icon('check','','#5fd39a')} ${who.map(esc).join(' & ')}</span></span>`);} else o.classList.add('faded'); });
+        let msg, ic;
+        if(W.mode==='match'){ if(same) W.matches++; msg = same ? "It's a match!" : 'Split! Defend your choice.'; ic = same ? 'hearts' : 'bolt'; }
+        else { if(same) W.score[second]++; msg = same ? `${esc(names[second])} read your mind! +1` : `Nope — ${esc(names[first])} picked the other one.`; ic = same ? 'orb' : 'close'; W.chooser = second; }
         beep(same?'good':'bad'); buzz(same?30:[50,30,50]);
-        document.getElementById('after').innerHTML = `<div class="match-banner">${msg}</div><button class="big-btn alt" id="next">Next</button>`;
-        document.getElementById('next').onclick = () => { W.i++; wyrRound(); };
+        if(same) burst(opts[v1], ['#ec5f86','#ff9ab6','#f4bf5a','#fff4ea'], 22);
+        $('after').innerHTML = `<div class="match-banner">${icon(ic,'',same?'#ec5f86':'#f4bf5a')} ${msg}</div><button class="big-btn alt" id="next">Next</button>`;
+        $('next').onclick = next;
       });
     };
   });
@@ -409,37 +476,39 @@ function bindWyr(fn){
   let used=false;
   document.querySelectorAll('.wyr-opt').forEach(b=>b.onclick=()=>{ if(used) return; used=true; fn(+b.dataset.v); });
 }
-function markPick(v){ document.querySelectorAll('.wyr-opt').forEach((o,i)=>{ o.disabled=true; o.classList.add(i===v?'picked':'faded'); }); buzz(20); }
+function markPick(v){ const o = document.querySelectorAll('.wyr-opt'); o.forEach((x,i)=>{ x.disabled=true; x.classList.add(i===v?'picked':'faded'); }); buzz(20); beep('flip'); burst(o[v], ['#f4bf5a','#ffd27a','#fff4ea'], 12); }
 
 // ================= TRUTH OR DARE =================
 const dset = Object.assign({players:null, cats:['chill','funny','couples'], gradual:false}, store.get('dset', {}));
+let T = null;
 async function todSetup(){
+  setHeat(0);
   const data = await loadJSON('data/tod.json');
   if(!dset.players || !dset.players.length) dset.players = [settings.p1, settings.p2];
   const drawPlayers = () => {
-    document.getElementById('plist').innerHTML = dset.players.map((n,i)=>`<div class="row"><input type="text" value="${esc(n)}" data-i="${i}" maxlength="18">${dset.players.length>2?`<button class="icon-btn" data-rm="${i}">✕</button>`:''}</div>`).join('')
-      + (dset.players.length<8 ? `<button class="ghost-btn" id="addp" style="margin-top:0">+ Add player</button>` : '');
-    const add = document.getElementById('addp'); if(add) add.onclick = () => { dset.players.push('Player '+(dset.players.length+1)); drawPlayers(); };
+    $('plist').innerHTML = dset.players.map((n,i)=>`<div class="row"><input type="text" value="${esc(n)}" data-i="${i}" maxlength="18" aria-label="Player ${i+1} name">${dset.players.length>2?`<button class="icon-btn" data-rm="${i}" aria-label="Remove player">${icon('close')}</button>`:''}</div>`).join('')
+      + (dset.players.length<8 ? `<button class="ghost-btn" id="addp" style="margin-top:0">${icon('plus','','#f4bf5a')} Add player</button>` : '');
+    const add = $('addp'); if(add) add.onclick = () => { beep('tap'); dset.players.push('Player '+(dset.players.length+1)); drawPlayers(); };
   };
   render(`${topBar('Truth or Dare', true)}
     <div class="section-title">Players</div><div class="plist" id="plist"></div>
     <div class="section-title">Categories</div>
-    <div class="chips" id="cats">${TOD_ORDER.map(k=>{ const c=data[k], locked=c.adult&&!settings.adult; return `<button class="chip ${dset.cats.includes(k)&&!locked?'on':''} ${locked?'locked':''}" data-v="${k}" data-locked="${locked}">${c.emoji} ${c.name}${locked?' 🔒':''}</button>`; }).join('')}</div>
-    ${settings.adult?'':'<p class="muted" style="font-size:13px;font-weight:700;margin:8px 2px 0">🔒 Flirty and 18+ unlock in Settings ⚙️</p>'}
-    <div class="set-row" style="border:0;margin-top:8px"><div><b>🌡️ Heat up gradually</b><small>Start mild, get spicier each round</small></div><button class="switch ${dset.gradual?'on':''}" id="grad"></button></div>
-    <button class="big-btn" id="start">Play</button>
+    <div class="chips" id="cats">${TOD_ORDER.map(k=>{ const c=data[k], locked=c.adult&&!settings.adult, col=TOD_COLORS[k]; return `<button class="chip ${dset.cats.includes(k)&&!locked?'on':''} ${locked?'locked':''}" style="--c:${col}" data-v="${k}" data-locked="${locked}">${icon(locked?'lock':ICON_FOR.tod[k],'',col)} ${c.name}</button>`; }).join('')}</div>
+    ${settings.adult?'':`<p class="muted" style="font-size:13px;font-weight:700;margin:10px 4px 0;display:flex;gap:6px;align-items:center">${icon('lock','sm','#c4a5b8')} Flirty and 18+ unlock in Settings</p>`}
+    <div class="set-row" style="border:0;margin-top:6px"><div class="lbl">${icon('thermo','','#ff6f91')}<div><b>Heat up gradually</b><small>Start mild, get spicier each round</small></div></div><button class="switch ${dset.gradual?'on':''}" id="grad" aria-label="Heat up gradually"></button></div>
+    <button class="big-btn" id="start">${icon('flame')} Play</button>
   `);
   drawPlayers();
-  const pl = document.getElementById('plist');
+  const pl = $('plist');
   pl.oninput = e => { if(e.target.dataset.i!=null) dset.players[+e.target.dataset.i] = e.target.value; };
   pl.onclick = e => { const b=e.target.closest('[data-rm]'); if(b){ dset.players.splice(+b.dataset.rm,1); drawPlayers(); } };
-  document.getElementById('cats').onclick = e => {
+  $('cats').onclick = e => {
     const b=e.target.closest('.chip'); if(!b) return;
-    if(b.dataset.locked==='true') return toast('Turn on 18+ content in Settings ⚙️');
-    const k=b.dataset.v; dset.cats = dset.cats.includes(k) ? dset.cats.filter(x=>x!==k) : [...dset.cats,k]; b.classList.toggle('on');
+    if(b.dataset.locked==='true') return toast('Turn on 18+ content in Settings');
+    beep('tap'); const k=b.dataset.v; dset.cats = dset.cats.includes(k) ? dset.cats.filter(x=>x!==k) : [...dset.cats,k]; b.classList.toggle('on');
   };
-  document.getElementById('grad').onclick = e => { dset.gradual=!dset.gradual; e.currentTarget.classList.toggle('on', dset.gradual); };
-  document.getElementById('start').onclick = () => {
+  $('grad').onclick = e => { dset.gradual=!dset.gradual; e.currentTarget.classList.toggle('on', dset.gradual); beep('tap'); };
+  $('start').onclick = () => {
     dset.players = dset.players.map((n,i)=>n.trim()||('Player '+(i+1)));
     const cats = TOD_ORDER.filter(k=>dset.cats.includes(k) && (!data[k].adult || settings.adult));
     if(!cats.length) return toast('Pick at least one category');
@@ -449,11 +518,9 @@ async function todSetup(){
     todTurn();
   };
 }
-let T = null;
 function todLevel(){
   if(!dset.gradual || T.cats.length===1) return T.cats.length-1;
-  const perLevel = Math.max(2, dset.players.length*2);
-  return Math.min(T.cats.length-1, Math.floor(T.count/perLevel));
+  return Math.min(T.cats.length-1, Math.floor(T.count/Math.max(2, dset.players.length*2)));
 }
 function todPickCat(){
   if(!dset.gradual) return pick(T.cats);
@@ -461,18 +528,23 @@ function todPickCat(){
   return Math.random()<0.7 || lvl===0 ? T.cats[lvl] : T.cats[Math.floor(Math.random()*lvl)];
 }
 function todDraw(kind){
-  const cat = todPickCat(); const pool = T.pools[cat];
+  const cat = todPickCat(), pool = T.pools[cat];
   if(!pool[kind].length) pool[kind] = shuffle(T.data[cat][kind]);
   return {cat, kind, text: pool[kind].pop()};
 }
+function roomHeat(){ // ambient warmth follows the spiciest category in play (or current level when heating up)
+  const top = dset.gradual ? T.cats[todLevel()] : T.cats[T.cats.length-1];
+  return Math.max(0, TOD_ORDER.indexOf(top) - 0);
+}
 function todTurn(){
   const name = dset.players[T.turn];
-  const heat = dset.gradual ? `<div class="heat">Heat: ${T.cats.slice(0, todLevel()+1).map(k=>T.data[k].emoji).join(' ')}</div>` : '';
+  setHeat(Math.min(4, roomHeat()));
+  const heat = dset.gradual ? `<div class="heat">${T.cats.map((k,i)=>icon(ICON_FOR.tod[k], i<=todLevel()?'':'off', TOD_COLORS[k])).join('')}</div>` : '';
   render(`${topBar('Truth or Dare', true)}
-    <p class="center muted" style="font-weight:800;margin:20px 0 0">Round ${Math.floor(T.count/dset.players.length)+1}</p>
-    <div class="turn-name pop">${esc(name)}</div>${heat}
-    <p class="center muted" style="font-weight:800">Truth or dare?</p>
-    <div class="tod-btns"><button class="tod-btn t-truth" data-k="truth">Truth</button><button class="tod-btn t-dare" data-k="dare">Dare</button><button class="tod-btn t-rand" data-k="rand">🎲 Let fate decide</button></div>
+    <div class="round">round ${Math.floor(T.count/dset.players.length)+1}</div>
+    <div class="turn-name">${esc(name)}</div>${heat}
+    <div class="deck"><div class="cb cardback">${icon('tod')}</div><div class="cb cardback">${icon('tod')}</div><div class="cb cardback">${icon('heart','', '#ec5f86')}</div></div>
+    <div class="tod-btns"><button class="tod-btn t-truth press" data-k="truth">${icon('lips','','#cfe4ff')}Truth</button><button class="tod-btn t-dare press" data-k="dare">${icon('flame','','#ffd27a')}Dare</button><button class="tod-btn t-rand press" data-k="rand">${icon('dice','','#f4bf5a')} Let fate decide</button></div>
   `, confirmLeave(home));
   document.querySelector('.tod-btns').onclick = e => {
     const b=e.target.closest('.tod-btn'); if(!b) return;
@@ -484,68 +556,74 @@ function todShow(card){
   const name = dset.players[T.turn];
   const others = dset.players.filter((_,i)=>i!==T.turn);
   const asker = others.length===1 ? others[0] : pick(others);
-  const meta = T.data[card.cat];
-  beep('tick'); buzz(20);
+  const meta = T.data[card.cat], hot = card.cat==='adult' || card.cat==='flirty';
+  setHeat(TOD_ORDER.indexOf(card.cat));
+  beep('flip'); buzz(20);
   render(`${topBar('Truth or Dare', true)}
-    <div class="turn-name" style="font-size:26px">${esc(name)}</div>
-    <div class="tod-card pop"><div class="kind" style="color:${card.kind==='truth'?'#3b6cff':'#ff3d7f'}">${card.kind==='truth'?'🗣️ TRUTH':'🔥 DARE'}</div>
-      <div class="txt">${esc(card.text)}</div>
-      <div class="from">${meta.emoji} ${meta.name} · "me" = ${esc(asker)}</div></div>
-    <button class="big-btn" id="done">Done ✓</button>
-    <div class="row" style="margin-top:10px"><button class="ghost-btn" id="swap" style="margin:0">🔄 Swap card</button><button class="ghost-btn" id="skip" style="margin:0">🐔 Chicken out</button></div>
+    <div class="turn-name" style="font-size:30px">${esc(name)}</div>
+    <div class="flip"><div class="flip-inner">
+      <div class="face tod-card ${card.kind} ${hot?'hot':''}">
+        <div class="kind">${icon(card.kind==='truth'?'lips':'flame', hot?'':'dark', card.kind==='truth'?'#8fb0ff':'#ff8aa5')}${card.kind==='truth'?'Truth':'Dare'}</div>
+        <div class="txt">${esc(card.text)}</div>
+        <div class="from">${icon(ICON_FOR.tod[card.cat], hot?'':'dark', TOD_COLORS[card.cat])} ${meta.name} · “me” = ${esc(asker)}</div>
+      </div>
+      <div class="face back cardback">${icon(card.kind==='truth'?'lips':'flame')}</div>
+    </div></div>
+    <button class="big-btn" id="done">${icon('check')} Done</button>
+    <div class="row" style="margin-top:10px"><button class="ghost-btn" id="swap" style="margin:0">${icon('swap','','#f4bf5a')} Swap card</button><button class="ghost-btn" id="skip" style="margin:0">${icon('feather','','#ec5f86')} Chicken out</button></div>
   `, confirmLeave(home));
-  const next = () => { T.count++; T.turn = (T.turn+1)%dset.players.length; todTurn(); };
-  document.getElementById('done').onclick = next;
-  document.getElementById('swap').onclick = () => todShow(todDraw(card.kind));
-  document.getElementById('skip').onclick = () => {
+  const next = () => { beep('tap'); T.count++; T.turn = (T.turn+1)%dset.players.length; todTurn(); };
+  $('done').onclick = () => { burst($('done'), ['#f4bf5a','#ec5f86','#fff4ea'], 14); setTimeout(next, 260); };
+  $('swap').onclick = () => todShow(todDraw(card.kind));
+  $('skip').onclick = () => {
     const pen = pick(T.adultOn ? SKIP_PENALTIES.concat(SKIP_PENALTIES_ADULT) : SKIP_PENALTIES);
-    askDialog('🐔 Chicken!', `Penalty: ${pen}`, 'Done', next, true);
+    askDialog('Chicken!', `Penalty: ${pen}`, 'Done', next, true, 'feather');
   };
 }
 
 // ================= SETTINGS / DIALOGS =================
-const modal = document.getElementById('modal');
+const modal = $('modal');
 function closeModal(){ modal.classList.add('hidden'); modal.classList.remove('center-modal'); modal.innerHTML=''; }
 modal.addEventListener('click', e => { if(e.target===modal) closeModal(); });
-function askDialog(title, body, okText, onOk, noCancel){
+function askDialog(title, body, okText, onOk, noCancel, ic){
   modal.classList.remove('hidden'); modal.classList.add('center-modal');
-  modal.innerHTML = `<div class="dialog pop"><h2 style="font-size:24px">${title}</h2><p style="font-weight:700;font-size:17px;line-height:1.4">${esc(body)}</p>
+  modal.innerHTML = `<div class="dialog">${ic?icon(ic,'hero','#ec5f86'):''}<h2>${title}</h2><p>${esc(body)}</p>
     <button class="big-btn" id="d-ok" style="margin-top:10px">${okText}</button>${noCancel?'':'<button class="ghost-btn" id="d-cancel">Cancel</button>'}</div>`;
-  document.getElementById('d-ok').onclick = () => { closeModal(); onOk(); };
-  const c = document.getElementById('d-cancel'); if(c) c.onclick = closeModal;
+  $('d-ok').onclick = () => { closeModal(); onOk(); };
+  const c = $('d-cancel'); if(c) c.onclick = closeModal;
 }
 function openSettings(){
   modal.classList.remove('hidden','center-modal');
-  const sw = (k) => `<button class="switch ${settings[k]?'on':''}" data-k="${k}"></button>`;
-  modal.innerHTML = `<div class="sheet">
+  const sw = k => `<button class="switch ${settings[k]?'on':''}" data-k="${k}" aria-label="${k}"></button>`;
+  modal.innerHTML = `<div class="sheet"><div class="grab"></div>
     <h2>Settings</h2>
     <div class="section-title">Player names</div>
-    <div class="row"><input type="text" id="s-p1" value="${esc(settings.p1)}" maxlength="18"><input type="text" id="s-p2" value="${esc(settings.p2)}" maxlength="18"></div>
+    <div class="row"><input type="text" id="s-p1" value="${esc(settings.p1)}" maxlength="18" aria-label="Player 1"><input type="text" id="s-p2" value="${esc(settings.p2)}" maxlength="18" aria-label="Player 2"></div>
     <div class="section-title">Trivia timer</div>
     <div class="seg" id="s-timer">${[[0,'Off'],[15,'15s'],[20,'20s'],[30,'30s']].map(([v,l])=>`<button data-v="${v}" class="${settings.timer==v?'on':''}">${l}</button>`).join('')}</div>
-    <div class="set-row"><div><b>🔊 Sound</b></div>${sw('sound')}</div>
-    <div class="set-row"><div><b>📳 Vibration</b></div>${sw('vibrate')}</div>
-    <div class="set-row"><div><b>🔞 18+ content</b><small>Unlocks Flirty & 18+ Truth or Dare and the Spicy Would You Rather pack</small></div>${sw('adult')}</div>
-    <div class="set-row"><div><b>Reset trivia progress</b><small>Stats, seen questions & reported questions</small></div><button class="chip" id="s-reset">Reset</button></div>
+    <div class="set-row"><div class="lbl">${icon('speaker','','#f4bf5a')}<b>Sound</b></div>${sw('sound')}</div>
+    <div class="set-row"><div class="lbl">${icon('vibrate','','#c08bff')}<b>Vibration</b></div>${sw('vibrate')}</div>
+    <div class="set-row"><div class="lbl">${icon('flame','','#ff4f6e')}<div><b>18+ content</b><small>Unlocks Flirty &amp; 18+ Truth or Dare and the Spicy Would You Rather pack</small></div></div>${sw('adult')}</div>
+    <div class="set-row"><div class="lbl">${icon('reset','','#c4a5b8')}<div><b>Reset trivia progress</b><small>Stats, seen &amp; reported questions</small></div></div><button class="chip" id="s-reset">Reset</button></div>
     <button class="big-btn alt" id="s-close">Save</button>
-    <p class="credits">Trivia questions from <a href="https://github.com/uberspot/OpenTriviaQA" target="_blank" rel="noopener">OpenTriviaQA</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cleaned and recategorized). Some questions are a few years old — use 🚩 to hide bad ones. Would You Rather and Truth or Dare content written for this app.</p>
+    <p class="credits">Trivia questions from <a href="https://github.com/uberspot/OpenTriviaQA" target="_blank" rel="noopener">OpenTriviaQA</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cleaned and recategorized). Some questions are a few years old — use the flag to hide bad ones. Would You Rather and Truth or Dare content written for this app.</p>
   </div>`;
   bindSeg('s-timer', v=>settings.timer=+v);
   modal.querySelectorAll('.switch').forEach(s=>s.onclick=()=>{
     const k=s.dataset.k;
     if(k==='adult' && !settings.adult){
-      askDialog('Are you 18 or older?', 'This unlocks explicit sexual content meant for consenting adults.', "Yes, I'm 18+", ()=>{ settings.adult=true; saveSettings(); openSettings(); });
+      askDialog('Are you 18 or older?', 'This unlocks explicit sexual content meant for consenting adults.', "Yes, I'm 18+", ()=>{ settings.adult=true; saveSettings(); openSettings(); }, false, 'shield');
       return;
     }
-    settings[k]=!settings[k]; s.classList.toggle('on', settings[k]);
+    settings[k]=!settings[k]; s.classList.toggle('on', settings[k]); beep('tap');
   });
-  document.getElementById('s-reset').onclick = () => askDialog('Reset progress?', 'This clears your stats and question history.', 'Reset', ()=>{
+  $('s-reset').onclick = () => askDialog('Reset progress?', 'This clears your stats and question history.', 'Reset', ()=>{
     Object.keys(localStorage).filter(k=>k.startsWith('mg_deck_')||k==='mg_stats'||k==='mg_flagged').forEach(k=>localStorage.removeItem(k));
     Object.assign(stats,{answered:0,correct:0,bestStreak:0,bestSurvival:0,perCat:{}}); flagged=new Set(); toast('Progress reset'); home();
-  });
-  document.getElementById('s-close').onclick = () => {
-    settings.p1 = document.getElementById('s-p1').value.trim() || 'Player 1';
-    settings.p2 = document.getElementById('s-p2').value.trim() || 'Player 2';
+  }, false, 'reset');
+  $('s-close').onclick = () => {
+    settings.p1 = $('s-p1').value.trim() || 'Player 1';
+    settings.p2 = $('s-p2').value.trim() || 'Player 2';
     saveSettings(); closeModal();
     if(!G && !W && !T) home(); else toast('Saved');
   };
@@ -553,7 +631,6 @@ function openSettings(){
 
 // ---------- boot ----------
 if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-// clear game refs when going home so settings knows we're idle
 const _home = home; home = function(){ G=null; W=null; T=null; _home(); };
 home();
 prefetchAll();
