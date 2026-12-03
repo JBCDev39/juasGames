@@ -173,7 +173,6 @@ function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
 // ================= HOME =================
 function home(){
   setHeat(0);
-  const acc = stats.answered ? Math.round(stats.correct/stats.answered*100) : 0;
   const tile = (id, cls, ic, title, sub) => `<button class="tile ${cls} press" id="${id}"><span class="badge">${icon(ic)}</span><span class="tx"><b>${title}</b><small>${sub}</small></span></button>`;
   render(`
     <div class="home-top"><div class="logo-sm"><h1>Mind Games</h1><div class="tag">game night for two</div></div>
@@ -194,7 +193,6 @@ function home(){
     <div class="tiles stagger">
       ${tile('go-tod','m-tod wide','tod','Truth or Dare',settings.adult?'From chill to red hot':'From chill to spicy (18+ in settings)')}
     </div>
-    <div class="home-foot"><span class="stat-pill">${icon('check','', '#5fd39a')} ${stats.correct.toLocaleString()} correct</span><span class="stat-pill">${icon('target','','#ec5f86')} ${acc}%</span><span class="stat-pill">${icon('flame','','#f4bf5a')} best streak ${stats.bestStreak}</span></div>
   `);
   $('go-trivia').onclick = () => { beep('tap'); triviaSetup(); };
   $('go-wyr').onclick = () => { beep('tap'); wyrSetup(); };
@@ -662,9 +660,10 @@ function openSettings(){
 // ---------- updates (same flow as JuasDex) ----------
 // When you publish something new: bump VERSION in sw.js and change v + items here.
 const CHANGES = {
-  v: '2026-12-03e',
+  v: '2026-12-03f',
   items: [
     'New home screen, sorted into Trivia, Just the two of us, and Party.',
+    "Way more Know Me, Who's More Likely and Never Have I Ever cards.",
     "Two new couple games: Who's More Likely and Never Have I Ever.",
     'Fresh trivia: newer questions from Open Trivia Database now download in the background, with easy / medium / hard tags.',
     'New couple game: Know Me! Answer about yourself in secret, then see how well your partner really knows you.',

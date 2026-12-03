@@ -2,7 +2,7 @@
 // When you change the app: bump VERSION here AND the CHANGES list in app.js.
 // A new version installs quietly and waits; the app shows "New version ready → Update".
 // Showdown clues are kept in their own 'showdown-…' cache, which survives updates.
-const VERSION = 'mg-v9';
+const VERSION = 'mg-v10';
 const SHELL = ['./','index.html','style.css','app.js','icons.js','showdown.js','knowme.js','data/knowme.json','couple.js','otdb.js','data/couple.json','manifest.json','data/wyr.json','data/tod.json','icons/icon-192.png',
   'fonts/fraunces-latin-full-normal.woff2','fonts/fraunces-latin-full-italic.woff2','fonts/nunito-latin-wght-normal.woff2','fonts/caveat-latin-700-normal.woff2'];
 

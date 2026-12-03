@@ -182,6 +182,97 @@
 {
 "q": "What's {n}'s favorite place in the world?",
 "open": true
+},
+{
+"q": "What's {n}'s favorite pizza topping?",
+"o": [
+"Pepperoni",
+"Just cheese",
+"Veggies",
+"Pineapple"
+]
+},
+{
+"q": "What's {n}'s go-to fast food?",
+"o": [
+"Burgers",
+"Fried chicken",
+"Tacos",
+"Pizza"
+]
+},
+{
+"q": "Which would {n} rather watch?",
+"o": [
+"A documentary",
+"A reality show",
+"A sitcom",
+"A thriller"
+]
+},
+{
+"q": "What's {n}'s favorite way to exercise?",
+"o": [
+"Gym",
+"Walking or running",
+"A sport",
+"Avoiding it"
+]
+},
+{
+"q": "Which flower would {n} like most?",
+"o": [
+"Roses",
+"Sunflowers",
+"Tulips",
+"Doesn't care about flowers"
+]
+},
+{
+"q": "What's {n}'s favorite type of weather?",
+"o": [
+"Sunny and hot",
+"Cool and cloudy",
+"Rainy",
+"Snowy"
+]
+},
+{
+"q": "What would {n} pick for a lazy Sunday breakfast?",
+"o": [
+"Pancakes or waffles",
+"Eggs and toast",
+"Gallo pinto",
+"Just coffee"
+]
+},
+{
+"q": "What's {n}'s favorite board or card game?",
+"open": true
+},
+{
+"q": "What's {n}'s favorite candy or chocolate?",
+"open": true
+},
+{
+"q": "What's {n}'s favorite smell?",
+"open": true
+},
+{
+"q": "What's {n}'s favorite book or author?",
+"open": true
+},
+{
+"q": "What's {n}'s favorite word in Spanish?",
+"open": true
+},
+{
+"q": "What's {n}'s favorite ice cream flavor?",
+"open": true
+},
+{
+"q": "What's {n}'s favorite drink when it's cold out?",
+"open": true
 }
 ]
 },
@@ -378,6 +469,98 @@
 {
 "q": "What does {n} always order at their favorite restaurant?",
 "open": true
+},
+{
+"q": "How many alarms does {n} set?",
+"o": [
+"One",
+"Two or three",
+"Four or more",
+"None, wakes up naturally"
+]
+},
+{
+"q": "How does {n} eat a sandwich?",
+"o": [
+"Normal bites",
+"Cuts it in half",
+"Eats the crust first",
+"Picks things out"
+]
+},
+{
+"q": "What does {n} do when they can't sleep?",
+"o": [
+"Scrolls the phone",
+"Watches something",
+"Reads",
+"Lies there thinking"
+]
+},
+{
+"q": "How does {n} react to a horror movie?",
+"o": [
+"Loves it",
+"Covers their eyes",
+"Laughs at it",
+"Refuses to watch"
+]
+},
+{
+"q": "What's {n} like on a road trip?",
+"o": [
+"DJ",
+"Navigator",
+"Sleeps the whole way",
+"Snack manager"
+]
+},
+{
+"q": "How often does {n} check their phone?",
+"o": [
+"Constantly",
+"Every few minutes",
+"Now and then",
+"Rarely"
+]
+},
+{
+"q": "How does {n} handle a long line?",
+"o": [
+"Patient",
+"Complains",
+"Leaves",
+"Plays on their phone"
+]
+},
+{
+"q": "What's {n}'s karaoke style?",
+"o": [
+"Full performance",
+"Shy singing",
+"Refuses to sing",
+"Only duets"
+]
+},
+{
+"q": "How does {n} take their coffee or tea?",
+"open": true
+},
+{
+"q": "What does {n} always say when they're tired?",
+"open": true
+},
+{
+"q": "What's {n}'s go-to excuse to leave a party?",
+"open": true
+},
+{
+"q": "What does {n} do when they're bored?",
+"open": true
+},
+{
+"q": "What's {n}'s guilty-pleasure habit?",
+"open": true
 }
 ]
 },
@@ -569,6 +752,89 @@
 {
 "q": "What three words describe {n} best?",
 "open": true
+},
+{
+"q": "How does {n} react to compliments?",
+"o": [
+"Says thank you",
+"Gets shy",
+"Denies it",
+"Compliments back"
+]
+},
+{
+"q": "What's {n} most likely to worry about?",
+"o": [
+"Money",
+"Work or school",
+"Family",
+"Health"
+]
+},
+{
+"q": "Is {n} a morning person or a night owl?",
+"o": [
+"Morning person",
+"Night owl",
+"Neither",
+"Both, somehow"
+]
+},
+{
+"q": "How does {n} handle change?",
+"o": [
+"Loves it",
+"Adapts fine",
+"Needs time",
+"Hates it"
+]
+},
+{
+"q": "What does {n} do when someone is rude to them?",
+"o": [
+"Confronts them",
+"Ignores it",
+"Vents later",
+"Kills them with kindness"
+]
+},
+{
+"q": "How emotional is {n}?",
+"o": [
+"Wears their heart on their sleeve",
+"Emotional but private",
+"Pretty calm",
+"A rock"
+]
+},
+{
+"q": "Which animal is most like {n}?",
+"o": [
+"Cat",
+"Dog",
+"Owl",
+"Sloth"
+]
+},
+{
+"q": "What's {n}'s biggest strength?",
+"open": true
+},
+{
+"q": "What always makes {n} laugh?",
+"open": true
+},
+{
+"q": "What would {n} save first in a fire (besides people and pets)?",
+"open": true
+},
+{
+"q": "What's a fear {n} has that seems silly?",
+"open": true
+},
+{
+"q": "What does {n} find overrated?",
+"open": true
 }
 ]
 },
@@ -750,6 +1016,102 @@
 {
 "q": "What's the funniest thing that's happened to us, according to {n}?",
 "open": true
+},
+{
+"q": "Who does {n} think is the better dancer?",
+"o": [
+"{n}",
+"{o}",
+"Equal",
+"Neither"
+]
+},
+{
+"q": "Who does {n} think is more likely to get lost?",
+"o": [
+"{n}",
+"{o}",
+"Both",
+"Neither"
+]
+},
+{
+"q": "Who does {n} think is messier?",
+"o": [
+"{n}",
+"{o}",
+"Equal",
+"Neither"
+]
+},
+{
+"q": "Who does {n} think is more jealous?",
+"o": [
+"{n}",
+"{o}",
+"Equal",
+"Neither"
+]
+},
+{
+"q": "Who does {n} think is the better gift-giver?",
+"o": [
+"{n}",
+"{o}",
+"Equal",
+"Neither"
+]
+},
+{
+"q": "What's {n}'s favorite date we've had?",
+"o": [
+"A dinner out",
+"A trip",
+"A night in",
+"Something random and spontaneous"
+]
+},
+{
+"q": "Who does {n} think should plan the next date?",
+"o": [
+"{n}",
+"{o}",
+"Together",
+"Let fate decide"
+]
+},
+{
+"q": "Who does {n} think laughs more?",
+"o": [
+"{n}",
+"{o}",
+"Equal",
+"Depends on the day"
+]
+},
+{
+"q": "What's the first thing {n} noticed about me?",
+"open": true
+},
+{
+"q": "What's {n}'s favorite inside joke of ours?",
+"open": true
+},
+{
+"q": "What does {n} think our song is?",
+"open": true
+},
+{
+"q": "What's {n}'s favorite meal I make or buy for us?",
+"open": true
+},
+{
+"q": "Where does {n} want our next trip to be?",
+"open": true
+},
+{
+"q": "What's one thing {n} would change about our routine?",
+"open": true
 }
 ]
 },
@@ -872,6 +1234,49 @@
 },
 {
 "q": "What would {n} do with a free year off?",
+"open": true
+},
+{
+"q": "What would {n} want their house to have?",
+"o": [
+"A pool",
+"A huge kitchen",
+"A home gym or studio",
+"A big garden"
+]
+},
+{
+"q": "What kind of trip is {n} dreaming about?",
+"o": [
+"Backpacking",
+"Luxury resort",
+"Road trip",
+"Cruise"
+]
+},
+{
+"q": "What would {n} want to be famous for?",
+"o": [
+"Their art or music",
+"Their business",
+"Helping people",
+"Being hilarious"
+]
+},
+{
+"q": "What would {n} do on a perfect day off?",
+"open": true
+},
+{
+"q": "What's a talent {n} wishes they had?",
+"open": true
+},
+{
+"q": "What's something {n} wants to try before they turn 40?",
+"open": true
+},
+{
+"q": "What city would {n} live in if they could pick any?",
 "open": true
 }
 ]
@@ -1000,6 +1405,45 @@
 },
 {
 "q": "What word would {n} use as a safeword?",
+"open": true
+},
+{
+"q": "What does {n} like me to wear to bed?",
+"o": [
+"Nothing",
+"Something sexy",
+"One of their shirts",
+"Cozy pajamas"
+]
+},
+{
+"q": "How does {n} like to be woken up?",
+"o": [
+"Kisses",
+"Cuddles",
+"Something spicy",
+"Just let them sleep"
+]
+},
+{
+"q": "What would {n} pick for a sexy weekend?",
+"o": [
+"Fancy hotel",
+"Cabin in the woods",
+"Staying home",
+"Somewhere tropical"
+]
+},
+{
+"q": "What's {n}'s favorite place to be touched?",
+"open": true
+},
+{
+"q": "What's a sexy outfit {n} would want to see me in?",
+"open": true
+},
+{
+"q": "What song would {n} pick for a sexy playlist?",
 "open": true
 }
 ]
