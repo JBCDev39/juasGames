@@ -177,7 +177,7 @@ function home(){
     <div class="logo"><div class="deco">${icon('candle','','#f4bf5a')}${icon('sparkle','','#ec5f86')}${icon('candle','','#f4bf5a')}</div>
       <h1>Mind Games</h1><div class="tag">game night for two</div></div>
     <div class="stagger">
-      <button class="mode-card m-trivia press" id="go-trivia"><span class="badge">${icon('trivia')}</span><div><h3>Trivia</h3><p>40,000+ questions · spin the wheel or pick a topic</p></div></button>
+      <button class="mode-card m-trivia press" id="go-trivia"><span class="badge">${icon('trivia')}</span><div><h3>Trivia</h3><p>35,000+ questions · spin the wheel or pick a topic</p></div></button>
       <button class="mode-card m-wyr press" id="go-wyr"><span class="badge">${icon('wyr')}</span><div><h3>Would You Rather</h3><p>Tricky, funny, deep, gross &amp; more</p></div></button>
       <button class="mode-card m-tod press" id="go-tod"><span class="badge">${icon('tod')}</span><div><h3>Truth or Dare</h3><p>From chill to ${settings.adult?'red hot':'spicy (18+ in settings)'}</p></div></button>
     </div>
@@ -645,9 +645,9 @@ function openSettings(){
 // ---------- updates (same flow as JuasDex) ----------
 // When you publish something new: bump VERSION in sw.js and change v + items here.
 const CHANGES = {
-  v: '2026-12-01',
+  v: '2026-12-02',
   items: [
-    'Half the trivia bank is fact-checked: about 5,700 ambiguous, outdated or wrong questions removed and 800 fixed. The other half is coming next update.',
+    'Most of the trivia bank is now fact-checked: 12,700 ambiguous, outdated, obscure or wrong questions removed and 890 fixed (about 35,700 left).',
     'Hundreds of new Would You Rather questions, plus Food & Drink, Travel, Money & Life and What if… packs.',
     'Way more Truth or Dare, plus Deep talk, Kinky 18+ and Drinking categories.',
     'After answering, Next pops up at the bottom — no more scrolling.',
@@ -671,7 +671,7 @@ function showUpdate(worker){
     setTimeout(()=>location.reload(), 4000); // in case the browser doesn't announce the switch
   };
 }
-const DATA_VERSION = 'trivia-2026-12-01a';
+const DATA_VERSION = 'trivia-2026-12-02a';
 if(store.get('dataVersion','') !== DATA_VERSION){
   try{ Object.keys(localStorage).filter(k=>k.startsWith('mg_deck_')).forEach(k=>localStorage.removeItem(k)); }catch(e){}
   store.set('flagged', []); flagged = new Set(); store.set('dataVersion', DATA_VERSION);
