@@ -179,6 +179,7 @@ function home(){
     <div class="stagger">
       <button class="mode-card m-trivia press" id="go-trivia"><span class="badge">${icon('trivia')}</span><div><h3>Trivia</h3><p>34,000+ questions · spin the wheel or pick a topic</p></div></button>
       <button class="mode-card m-wyr press" id="go-wyr"><span class="badge">${icon('wyr')}</span><div><h3>Would You Rather</h3><p>Tricky, funny, deep, gross &amp; more</p></div></button>
+      <button class="mode-card m-km press" id="go-km"><span class="badge">${icon('hearts')}</span><div><h3>Know Me</h3><p>How well do you really know each other?</p></div></button>
       <button class="mode-card m-sd press" id="go-sd"><span class="badge">${icon('board')}</span><div><h3>Showdown</h3><p>Real game-show boards · Daily Doubles &amp; a final bet</p></div></button>
       <button class="mode-card m-tod press" id="go-tod"><span class="badge">${icon('tod')}</span><div><h3>Truth or Dare</h3><p>From chill to ${settings.adult?'red hot':'spicy (18+ in settings)'}</p></div></button>
     </div>
@@ -188,6 +189,7 @@ function home(){
   $('go-wyr').onclick = () => { beep('tap'); wyrSetup(); };
   $('go-tod').onclick = () => { beep('tap'); todSetup(); };
   $('go-sd').onclick = () => { beep('tap'); showdownSetup(); };
+  $('go-km').onclick = () => { beep('tap'); knowMeSetup(); };
 }
 
 // ================= TRIVIA =================
@@ -640,15 +642,16 @@ function openSettings(){
     settings.p1 = $('s-p1').value.trim() || 'Player 1';
     settings.p2 = $('s-p2').value.trim() || 'Player 2';
     saveSettings(); closeModal();
-    if(!G && !W && !T && !(window.sdActive && sdActive())) home(); else toast('Saved');
+    if(!G && !W && !T && !(window.sdActive && sdActive()) && !(window.kmActive && kmActive())) home(); else toast('Saved');
   };
 }
 
 // ---------- updates (same flow as JuasDex) ----------
 // When you publish something new: bump VERSION in sw.js and change v + items here.
 const CHANGES = {
-  v: '2026-12-03c',
+  v: '2026-12-03d',
   items: [
+    'New couple game: Know Me! Answer about yourself in secret, then see how well your partner really knows you.',
     'New game mode: Showdown! Real boards from real game-show episodes, with buzzers, Daily Doubles and a Final bet.',
     'Every trivia question has been fact-checked: about 14,500 ambiguous, outdated, obscure or wrong questions removed, 929 fixed, and 244 brand-new ones added (34,175 total).',
     'Hundreds of new Would You Rather questions, plus Food & Drink, Travel, Money & Life and What if… packs.',
@@ -711,7 +714,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 
 // ---------- boot ----------
-const _home = home; home = function(){ G=null; W=null; T=null; if(window.sdReset) sdReset(); _home(); };
+const _home = home; home = function(){ G=null; W=null; T=null; if(window.sdReset) sdReset(); if(window.kmReset) kmReset(); _home(); };
 home();
 maybeShowNews();
 prefetchAll();

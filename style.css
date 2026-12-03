@@ -96,6 +96,7 @@ body[data-heat="4"] .ambience{background:radial-gradient(120% 80% at 50% 0%,#3d0
 .m-trivia h3,.m-trivia p{color:#2b1309}
 .m-trivia .badge .ic{color:#2b1309;--ic:#fff1c9}
 .m-wyr{background:linear-gradient(135deg,#ff7d8f,#e0457a 60%,#a9285e)}
+.m-km{background:linear-gradient(135deg,#3fd1b5,#1f9a9a 55%,#16606e)}
 .m-sd{background:linear-gradient(135deg,#5fa8ff,#3d5fd8 55%,#2a2f8f)}
 .m-tod{background:linear-gradient(135deg,#9b4fd0,#6b2d8f 55%,#45185e)}
 .home-foot{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:26px}
@@ -399,3 +400,11 @@ input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(244,19
 .sd-wager{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
 .sd-bet{text-align:center;font-family:var(--display);font-weight:700;font-size:44px;color:var(--gold)}
 .sd-wager input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+
+/* ---------- Know Me ---------- */
+.km-vs{display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--display);font-weight:700;font-size:24px;margin-top:6px}
+.km-vs .ic{width:30px;height:30px}
+.km-how{display:grid;gap:8px;margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+.km-how div{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;color:var(--muted)}
+.km-how .ic{width:24px;height:24px}
+.board .opt small{display:block}
