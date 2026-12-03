@@ -133,6 +133,8 @@ async function loadJSON(path){
 // Each category keeps a random seed + pointer, so questions don't repeat until the category is used up.
 const decks = {};
 async function nextQuestion(cat){
+  const oc = window.otdbCount ? otdbCount(cat) : 0;
+  if(oc && Math.random() < Math.min(.45, oc/(oc+150))){ const fresh = otdbPick(cat); if(fresh) return fresh; }
   const list = await loadJSON(`data/trivia/${cat}.json`);
   const st = store.get('deck_'+cat, null) || {seed: Math.floor(Math.random()*1e9), ptr:0};
   if(!decks[cat] || decks[cat].seed !== st.seed){
@@ -172,16 +174,25 @@ function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
 function home(){
   setHeat(0);
   const acc = stats.answered ? Math.round(stats.correct/stats.answered*100) : 0;
+  const tile = (id, cls, ic, title, sub) => `<button class="tile ${cls} press" id="${id}"><span class="badge">${icon(ic)}</span><span class="tx"><b>${title}</b><small>${sub}</small></span></button>`;
   render(`
-    <div class="top"><span class="spacer"></span><span style="flex:1"></span><button class="icon-btn" data-act="settings" aria-label="Settings">${icon('gear','','#f4bf5a')}</button></div>
-    <div class="logo"><div class="deco">${icon('candle','','#f4bf5a')}${icon('sparkle','','#ec5f86')}${icon('candle','','#f4bf5a')}</div>
-      <h1>Mind Games</h1><div class="tag">game night for two</div></div>
-    <div class="stagger">
-      <button class="mode-card m-trivia press" id="go-trivia"><span class="badge">${icon('trivia')}</span><div><h3>Trivia</h3><p>34,000+ questions · spin the wheel or pick a topic</p></div></button>
-      <button class="mode-card m-wyr press" id="go-wyr"><span class="badge">${icon('wyr')}</span><div><h3>Would You Rather</h3><p>Tricky, funny, deep, gross &amp; more</p></div></button>
-      <button class="mode-card m-km press" id="go-km"><span class="badge">${icon('hearts')}</span><div><h3>Know Me</h3><p>How well do you really know each other?</p></div></button>
-      <button class="mode-card m-sd press" id="go-sd"><span class="badge">${icon('board')}</span><div><h3>Showdown</h3><p>Real game-show boards · Daily Doubles &amp; a final bet</p></div></button>
-      <button class="mode-card m-tod press" id="go-tod"><span class="badge">${icon('tod')}</span><div><h3>Truth or Dare</h3><p>From chill to ${settings.adult?'red hot':'spicy (18+ in settings)'}</p></div></button>
+    <div class="home-top"><div class="logo-sm"><h1>Mind Games</h1><div class="tag">game night for two</div></div>
+      <button class="icon-btn" data-act="settings" aria-label="Settings">${icon('gear','','#f4bf5a')}</button></div>
+    <div class="home-sec">Trivia</div>
+    <div class="tiles stagger">
+      ${tile('go-trivia','m-trivia','trivia','Trivia',`${(34000).toLocaleString()}+ questions`)}
+      ${tile('go-sd','m-sd','board','Showdown','Real game-show boards')}
+    </div>
+    <div class="home-sec">Just the two of us</div>
+    <div class="tiles stagger">
+      ${tile('go-km','m-km','hearts','Know Me','How well do you know each other?')}
+      ${tile('go-lk','m-lk','target',"Who's More Likely",'Count to 3 and point')}
+      ${tile('go-nh','m-nh','glass','Never Have I Ever','Admit it, then tell the story')}
+      ${tile('go-wyr','m-wyr','wyr','Would You Rather','Tricky, deep & spicy')}
+    </div>
+    <div class="home-sec">Party</div>
+    <div class="tiles stagger">
+      ${tile('go-tod','m-tod wide','tod','Truth or Dare',settings.adult?'From chill to red hot':'From chill to spicy (18+ in settings)')}
     </div>
     <div class="home-foot"><span class="stat-pill">${icon('check','', '#5fd39a')} ${stats.correct.toLocaleString()} correct</span><span class="stat-pill">${icon('target','','#ec5f86')} ${acc}%</span><span class="stat-pill">${icon('flame','','#f4bf5a')} best streak ${stats.bestStreak}</span></div>
   `);
@@ -190,6 +201,8 @@ function home(){
   $('go-tod').onclick = () => { beep('tap'); todSetup(); };
   $('go-sd').onclick = () => { beep('tap'); showdownSetup(); };
   $('go-km').onclick = () => { beep('tap'); knowMeSetup(); };
+  $('go-lk').onclick = () => { beep('tap'); cpSetup('likely'); };
+  $('go-nh').onclick = () => { beep('tap'); cpSetup('nhie'); };
 }
 
 // ================= TRIVIA =================
@@ -318,7 +331,7 @@ async function askQuestion(cat, opts){
   const p = G.players[G.turn], c = CATS[cat];
   const label = G.mode==='topic' ? `Q ${p.asked+1} of ${tset.count}` : (G.players.length>1 ? esc(p.name) : '');
   render(`${topBar(opts.crown?'Crown question':c.name, true)}${playersBar()}
-    <div class="qhead"><span class="cat-tag" style="--c:${c.c}">${icon(c.ic,'',c.c)} ${c.name}</span><span class="muted" style="font-weight:800">${label}</span></div>
+    <div class="qhead"><span class="cat-tag" style="--c:${c.c}">${icon(c.ic,'',c.c)} ${c.name}</span><span class="muted" style="font-weight:800">${q.diff?`<span class="diff d${q.diff}">${['','easy','medium','hard'][q.diff]}</span> `:''}${label}</span></div>
     ${settings.timer?'<div class="fuse"><i></i><b></b></div>':''}
     <div class="qcard ${opts.crown?'crownq':''}">${opts.crown?`<span class="corner">${icon('crown','dark','#f4bf5a')}</span>`:''}${esc(q.q)}</div>
     <div class="answers">${q.options.map((o,i)=>`<button class="ans" data-i="${i}"><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -623,7 +636,7 @@ function openSettings(){
     <div class="set-row"><div class="lbl">${icon('flame','','#ff4f6e')}<div><b>18+ content</b><small>Unlocks Flirty, Drinking, 18+ and Kinky Truth or Dare and the Spicy Would You Rather pack</small></div></div>${sw('adult')}</div>
     <div class="set-row"><div class="lbl">${icon('reset','','#c4a5b8')}<div><b>Reset trivia progress</b><small>Stats, seen &amp; reported questions</small></div></div><button class="chip" id="s-reset">Reset</button></div>
     <button class="big-btn alt" id="s-close">Save</button>
-    <p class="credits">Trivia questions from <a href="https://github.com/uberspot/OpenTriviaQA" target="_blank" rel="noopener">OpenTriviaQA</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cleaned and recategorized). Some questions are a few years old — use the flag to hide bad ones. Would You Rather and Truth or Dare content written for this app.</p>
+    <p class="credits">Trivia questions from <a href="https://github.com/uberspot/OpenTriviaQA" target="_blank" rel="noopener">OpenTriviaQA</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cleaned and recategorized). Some questions are a few years old — use the flag to hide bad ones. Plus fresh questions from the <a href="https://opentdb.com" target="_blank" rel="noopener">Open Trivia Database</a> (CC BY-SA 4.0), downloaded in the background — ${(window.otdbCount?otdbCount():0).toLocaleString()} so far. Showdown clues come from the public jwolle1/jeopardy_clue_dataset. Would You Rather, Truth or Dare and couple-game content written for this app.</p>
   </div>`;
   bindSeg('s-timer', v=>settings.timer=+v);
   modal.querySelectorAll('.switch').forEach(s=>s.onclick=()=>{
@@ -642,15 +655,18 @@ function openSettings(){
     settings.p1 = $('s-p1').value.trim() || 'Player 1';
     settings.p2 = $('s-p2').value.trim() || 'Player 2';
     saveSettings(); closeModal();
-    if(!G && !W && !T && !(window.sdActive && sdActive()) && !(window.kmActive && kmActive())) home(); else toast('Saved');
+    if(!G && !W && !T && !(window.sdActive && sdActive()) && !(window.kmActive && kmActive()) && !(window.cpActive && cpActive())) home(); else toast('Saved');
   };
 }
 
 // ---------- updates (same flow as JuasDex) ----------
 // When you publish something new: bump VERSION in sw.js and change v + items here.
 const CHANGES = {
-  v: '2026-12-03d',
+  v: '2026-12-03e',
   items: [
+    'New home screen, sorted into Trivia, Just the two of us, and Party.',
+    "Two new couple games: Who's More Likely and Never Have I Ever.",
+    'Fresh trivia: newer questions from Open Trivia Database now download in the background, with easy / medium / hard tags.',
     'New couple game: Know Me! Answer about yourself in secret, then see how well your partner really knows you.',
     'New game mode: Showdown! Real boards from real game-show episodes, with buzzers, Daily Doubles and a Final bet.',
     'Every trivia question has been fact-checked: about 14,500 ambiguous, outdated, obscure or wrong questions removed, 929 fixed, and 244 brand-new ones added (34,175 total).',
@@ -714,7 +730,7 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 
 // ---------- boot ----------
-const _home = home; home = function(){ G=null; W=null; T=null; if(window.sdReset) sdReset(); if(window.kmReset) kmReset(); _home(); };
+const _home = home; home = function(){ G=null; W=null; T=null; if(window.sdReset) sdReset(); if(window.kmReset) kmReset(); if(window.cpReset) cpReset(); _home(); };
 home();
 maybeShowNews();
 prefetchAll();

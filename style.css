@@ -408,3 +408,41 @@ input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(244,19
 .km-how div{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;color:var(--muted)}
 .km-how .ic{width:24px;height:24px}
 .board .opt small{display:block}
+
+/* ---------- home (grouped tiles) ---------- */
+.home-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 4px}
+.logo-sm h1{font-size:36px;line-height:1;font-style:italic;font-weight:700;background:linear-gradient(100deg,#ffe1a6 0%,var(--gold) 35%,#ff9ab6 70%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-sm .tag{font-family:var(--hand);font-size:20px;color:var(--rose);margin-top:2px}
+.home-sec{font-family:var(--hand);font-size:24px;color:var(--gold);margin:16px 4px 8px;line-height:1}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:22px;min-height:132px;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 28px -14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 100% at 0% 0%,rgba(255,255,255,.22),transparent 55%);pointer-events:none}
+.tile.wide{grid-column:1/-1;min-height:96px;flex-direction:row;align-items:center;gap:14px}
+.tile.wide b{font-size:22px}
+.tile .badge{width:44px;height:44px;border-radius:14px;background:rgba(26,14,31,.28);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);margin-bottom:auto}
+.tile.wide .badge{margin:0;width:54px;height:54px}
+.tile .badge .ic{width:28px;height:28px;--ic:#fff4ea}
+.tile b{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.1;margin-top:10px;position:relative}
+.tile.wide b{margin-top:0}
+.tile small{font-weight:700;font-size:12.5px;opacity:.9;line-height:1.3;position:relative}
+.tile.m-trivia b,.tile.m-trivia small{color:#2b1309}
+.tile.m-trivia .badge .ic{color:#2b1309;--ic:#fff1c9}
+.m-lk{background:linear-gradient(135deg,#ffcf6a,#f2a64a 55%,#c96a2a)}
+.m-lk b,.m-lk small{color:#2b1309}
+.m-lk .badge .ic{color:#2b1309;--ic:#fff1c9}
+.m-nh{background:linear-gradient(135deg,#ff9a7a,#e0563f 55%,#9e2f3a)}
+/* ---------- couple games ---------- */
+.lk-card{font-size:24px;min-height:150px}
+.lk-count{text-align:center;font-family:var(--display);font-weight:700;font-size:96px;line-height:1.2;color:var(--gold);margin-top:10px;text-shadow:0 0 30px rgba(244,191,90,.5)}
+.lk-count.go{font-size:64px;color:var(--rose)}
+.lk-list{margin:6px 0 0;padding-left:18px;font-size:13px;font-weight:700;color:var(--muted);display:grid;gap:2px}
+.nh-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nh-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;border-radius:22px;background:var(--surface);border:2px solid var(--line);font-family:var(--display);font-weight:700;font-size:20px;transition:all .3s var(--spring)}
+.nh-btn .ic{width:30px;height:30px;opacity:.35}
+.nh-btn small{font-family:var(--body);font-size:12px;color:var(--muted);font-weight:800}
+.nh-btn.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--surface));transform:scale(1.03);box-shadow:0 0 24px -6px rgba(244,191,90,.6)}
+.nh-btn.on .ic{opacity:1;color:#5fd39a}
+.diff{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;vertical-align:2px}
+.diff.d1{background:rgba(95,211,154,.2);color:#7fe3b0}.diff.d2{background:rgba(244,191,90,.2);color:var(--gold)}.diff.d3{background:rgba(255,95,109,.2);color:#ff8a94}
+.tile .tx{display:flex;flex-direction:column;gap:4px;position:relative;min-width:0}
+.tile.wide .tx b{margin-top:0}
