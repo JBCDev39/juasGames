@@ -1,7 +1,7 @@
 // Mind Games service worker.
 // When you change the app: bump VERSION here AND the CHANGES list in app.js.
 // A new version installs quietly and waits; the app shows "New version ready → Update".
-const VERSION = 'mg-v5';
+const VERSION = 'mg-v6';
 const SHELL = ['./','index.html','style.css','app.js','icons.js','manifest.json','data/wyr.json','data/tod.json','icons/icon-192.png',
   'fonts/fraunces-latin-full-normal.woff2','fonts/fraunces-latin-full-italic.woff2','fonts/nunito-latin-wght-normal.woff2','fonts/caveat-latin-700-normal.woff2'];
 

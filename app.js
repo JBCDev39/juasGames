@@ -645,13 +645,14 @@ function openSettings(){
 // ---------- updates (same flow as JuasDex) ----------
 // When you publish something new: bump VERSION in sw.js and change v + items here.
 const CHANGES = {
-  v: '2026-12-03',
+  v: '2026-12-03b',
   items: [
     'Every trivia question has been fact-checked: about 14,500 ambiguous, outdated, obscure or wrong questions removed, 929 fixed, and 244 brand-new ones added (34,175 total).',
     'Hundreds of new Would You Rather questions, plus Food & Drink, Travel, Money & Life and What if… packs.',
     'Way more Truth or Dare, plus Deep talk, Kinky 18+ and Drinking categories.',
     'After answering, Next pops up at the bottom — no more scrolling.',
     'Smoother icons, a round app icon, and the status bar now matches the app.',
+    'Removed the sliding shine on the home screen buttons.',
   ],
 };
 function updCard(html){
